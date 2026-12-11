@@ -1,0 +1,43 @@
+# _headers — Adestrador Brasil (Cloudflare Pages)
+# ============================================================
+# ONDE COLAR: na pasta do deploy, SUBSTITUINDO o _headers atual
+# (o atual só tem og-image.jpg + /*). Manter este arquivo junto
+# com index.html, _redirects, robots.txt, sitemap.xml e og-image.jpg.
+# O QUE FAZ: define o tipo de cada arquivo, o cache e cabeçalhos
+# de segurança. Regra mais específica vence a mais geral.
+# ============================================================
+
+# Imagem de prévia: arquivo separado, pode ficar muito tempo em cache
+/og-image.jpg
+  Content-Type: image/jpeg
+  Cache-Control: public, max-age=31536000, immutable
+
+# Mapa do site: tipo certo (XML) e cache curto (muda quando o site muda)
+/sitemap.xml
+  Content-Type: application/xml; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# robots.txt: tipo certo (texto) e cache curto
+/robots.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# Todo o resto (a página): HTML sempre conferido (nunca guardar
+# versão velha) + proteção básica. É o comportamento que já existe
+# hoje — só foram acrescentados os cabeçalhos de segurança.
+/*
+  Content-Type: text/html; charset=utf-8
+  Cache-Control: no-cache
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# ---------------------------------------------------------------
+# QUANDO O DOMÍNIO PRÓPRIO ESTIVER NO AR (adestradorbrasil.com.br):
+# descomentar o bloco abaixo para o Google não indexar o endereço
+# pages.dev como se fosse um segundo site (conteúdo duplicado).
+# Só ligar DEPOIS que o domínio próprio estiver abrindo.
+#
+# https://adestrador-brasil.pages.dev/*
+#   X-Robots-Tag: noindex
+# ---------------------------------------------------------------

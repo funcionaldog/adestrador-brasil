@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<meta name="description" content="Adestrador Brasil — encontre um profissional capacitado, com anos de experiência e boa reputação, perto de você: adestradores, passeadores, creches, hospedagem, pet sitter e banho e tosa. Cada profissional responde pelo seu próprio trabalho." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://adestrador-brasil.pages.dev/" />
+<meta property="og:title" content="Adestrador Brasil — Encontre um profissional capacitado perto de você" />
+<meta property="og:description" content="Encontre um profissional capacitado, com anos de experiência e boa reputação, perto de você." />
+<meta property="og:image" content="https://adestrador-brasil.pages.dev/og-image.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="data:," />
+<title>Adestrador Brasil — Encontre um profissional capacitado perto de você</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#f4f6f1; --surface:#ffffff; --surface-2:#eaf0e6; --ink:#1b211c; --ink-soft:#4c574e;
+    --line:#d8dfd2; --brand:#2e0000; --green:#166534; --green-dark:#14532d; --green-soft:#dcfce7;
+    --amber:#b45309; --amber-soft:#fef3c7; --radius:18px;
+    --bottom-pad:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#10140f; --surface:#1a1f19; --surface-2:#232a21; --ink:#eef3ec; --ink-soft:#aebbae;
+      --line:#333d31; --brand:#f0d9c8; --green:#4ade80; --green-dark:#86efac; --green-soft:#1d2f22;
+      --amber:#fbbf24; --amber-soft:#33270e;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} }
+  body{margin:0;font-family:"Manrope",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;padding-bottom:var(--bottom-pad)}
+  h1,h2,h3,.display{font-family:"Bricolage Grotesque","Manrope",sans-serif;line-height:1.08;letter-spacing:-.01em;margin:0}
+  p{margin:0}
+  a{color:var(--green)}
+  img{max-width:100%;display:block}
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  /* ---------- app banner (fixo no topo, piscando) ---------- */
+  .site-head{position:sticky;top:0;z-index:50}
+  .app-banner{background:var(--green-dark);color:#fff;text-align:center;padding:10px 16px;font-weight:800;font-size:.95rem;line-height:1.35;display:flex;align-items:center;justify-content:center;gap:10px 16px;flex-wrap:wrap}
+  .app-banner .banner-text{flex:1 1 320px}
+  .btn-geo-top{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:#f59e0b;color:#2e0000;border:none;border-radius:999px;padding:10px 20px;font:inherit;font-weight:800;font-size:.95rem;cursor:pointer;min-height:44px;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.28)}
+  .btn-geo-top:hover{filter:brightness(1.07)}
+  .btn-geo-top:disabled{opacity:.75;cursor:wait}
+  .btn-geo-top svg{width:20px;height:20px;flex:none}
+  /* ---------- geolocalização no topo (logo abaixo do cabeçalho) ---------- */
+  .top-geo{padding-top:16px}
+  .top-geo .geo-status,.top-geo .geo-manual{margin-bottom:12px}
+  .top-geo-row{display:flex;gap:4px 14px;align-items:center;flex-wrap:wrap}
+  .top-geo-row .geo-note{color:var(--ink-soft);font-size:.9rem;line-height:1.45;flex:1 1 300px}
+  @media (prefers-color-scheme: dark){ .app-banner{background:var(--green);color:#0c140d} }
+  .app-banner .blink-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#fbbf24;margin-right:9px;vertical-align:middle;animation:blinkdot 1.1s ease-in-out infinite}
+  .app-banner .blink-word{animation:blinkword 1.6s ease-in-out infinite}
+  .app-banner a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-weight:800;white-space:nowrap}
+  @media (prefers-color-scheme: dark){ .app-banner a{color:#0c140d} }
+  @keyframes blinkdot{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.25;transform:scale(.7)}}
+  @keyframes blinkword{0%,100%{opacity:1}50%{opacity:.45}}
+  @media (prefers-reduced-motion: reduce){
+    .app-banner .blink-dot,.app-banner .blink-word{animation:none}
+  }
+  /* ---------- nav ---------- */
+  .topbar{background:color-mix(in srgb, var(--bg) 88%, transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .topbar-in{display:flex;align-items:center;gap:18px;padding:12px 0;flex-wrap:wrap}
+  .brandmark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:1.25rem;color:var(--ink);text-decoration:none;display:flex;align-items:center;gap:10px}
+  .brandmark img{width:44px;height:44px;border-radius:50%;flex:none;border:1px solid var(--line)}
+  .brandmark em{font-style:normal;color:var(--green)}
+  .navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+  .navlinks a{color:var(--ink);text-decoration:none;font-weight:600;font-size:.92rem;padding:10px 12px;border-radius:999px}
+  .navlinks a:hover{background:var(--surface-2)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;padding:12px 22px;font-weight:800;font-size:.98rem;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:inherit;min-height:48px}
+  .btn-green{background:var(--green-dark);color:#fff}
+  @media (prefers-color-scheme: dark){ .btn-green{background:var(--green);color:#0c140d} }
+  .btn-green:hover{filter:brightness(1.12)}
+  .btn-outline{border-color:var(--ink);color:var(--ink);background:transparent}
+  .btn-outline:hover{background:var(--surface-2)}
+  .btn-sm{padding:9px 18px;min-height:44px;font-size:.9rem}
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 40px}
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center}
+  .hero h1{font-size:clamp(2.3rem,5.2vw,3.7rem);font-weight:800}
+  .hero h1 .hl{color:var(--green);box-shadow:inset 0 -0.42em 0 var(--green-soft)}
+  .hero .sub{margin-top:18px;font-size:1.13rem;color:var(--ink-soft);max-width:34rem}
+  .hero-photo{border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+  .hero-photo img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+  .hero-photo figcaption{font-size:.8rem;color:var(--ink-soft);padding:10px 14px;background:var(--surface)}
+  .searchbox{margin-top:26px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;display:grid;gap:12px}
+  .searchbox label{font-weight:800;font-size:.85rem}
+  .search-row{display:flex;gap:10px;flex-wrap:wrap}
+  .search-row select,.search-row input{flex:1 1 160px;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-size:1rem;min-height:48px}
+  .hero-facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:24px}
+  .hero-facts div strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.35rem}
+  .hero-facts div span{font-size:.85rem;color:var(--ink-soft)}
+  /* ---------- sections ---------- */
+  section{padding:52px 0}
+  .sec-head{max-width:44rem;margin-bottom:28px}
+  .sec-head h2{font-size:clamp(1.7rem,3.4vw,2.4rem);font-weight:800}
+  .sec-head p{margin-top:10px;color:var(--ink-soft);font-size:1.05rem}
+  /* ---------- featured ---------- */
+  .featured{background:var(--brand);color:#f7ead9;border-radius:28px;padding:36px;display:grid;grid-template-columns:300px 1fr;gap:36px;align-items:center}
+  @media (prefers-color-scheme: dark){ .featured{background:#241a12} }
+  .featured .photo-box{display:grid;gap:12px}
+  .featured .photo-box .photo{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
+  .featured .photo-box .photo img{width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:top center}
+  .featured .photo-box .logo-strip{background:#fdf8f0;border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:14px}
+  .featured .photo-box .logo-strip img{height:58px;width:auto}
+  .featured .photo-box .logo-strip span{color:#2e0000;font-weight:800;font-size:.92rem;line-height:1.3}
+  .featured .city-tag{display:inline-block;background:var(--amber-soft);color:#92400e;font-weight:800;font-size:.82rem;padding:6px 14px;border-radius:999px}
+  @media (prefers-color-scheme: dark){ .featured .city-tag{color:var(--amber)} }
+  .featured h2{font-size:clamp(1.9rem,3.6vw,2.7rem);margin-top:14px;color:#fff}
+  @media (prefers-color-scheme: dark){ .featured h2{color:#f7ead9} }
+  .featured .quote{font-size:1.2rem;font-weight:600;margin-top:12px;color:#f3d9b8}
+  .featured .bio{margin-top:12px;color:#e8d5bd;max-width:38rem}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+  .chips span{border:1px solid #6b5138;color:#f7ead9;border-radius:999px;padding:7px 14px;font-size:.85rem;font-weight:700}
+  .featured .nums{display:flex;gap:26px;flex-wrap:wrap;margin-top:20px}
+  .featured .nums strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.5rem;color:#fff}
+  @media (prefers-color-scheme: dark){ .featured .nums strong{color:#f7ead9} }
+  .featured .nums span{font-size:.82rem;color:#d9c3a3}
+  .featured .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+  .btn-amber{background:#f59e0b;color:#2e0000}
+  .btn-amber:hover{filter:brightness(1.08)}
+  .btn-ghostlight{border-color:#f7ead9;color:#f7ead9;background:transparent}
+  .btn-ghostlight:hover{background:rgba(255,255,255,.08)}
+  /* ---------- directory ---------- */
+  .dir-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+  .dir-tools select,.dir-tools input{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;min-height:48px}
+  .dir-tools input{flex:1 1 200px}
+  /* ---------- geolocation ---------- */
+  .geo-bar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+  .geo-bar .geo-note{color:var(--ink-soft);font-size:.92rem;flex:1 1 280px}
+  .geo-link{background:none;border:none;color:var(--green);font:inherit;font-weight:800;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:8px 4px;min-height:44px;flex:none}
+  .geo-status{display:none;background:var(--green-soft);border-radius:12px;padding:12px 16px;font-weight:700;font-size:.95rem;margin-bottom:18px;color:var(--green-dark);align-items:center;gap:12px;flex-wrap:wrap}
+  @media (prefers-color-scheme: dark){ .geo-status{color:var(--green)} }
+  .geo-status .geo-clear{margin-left:auto;background:none;border:1px solid currentColor;color:inherit;border-radius:999px;padding:7px 14px;font:inherit;font-weight:800;font-size:.85rem;cursor:pointer;min-height:40px}
+  .geo-manual{display:none;gap:12px;flex-wrap:wrap;align-items:flex-end;background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:16px;margin-bottom:18px}
+  .geo-manual .gm-msg{flex:1 1 100%;color:var(--ink-soft);font-size:.95rem}
+  .geo-manual .gm-field{display:grid;gap:6px;flex:1 1 180px}
+  .geo-manual .gm-field label{font-weight:800;font-size:.85rem}
+  .geo-manual select{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-height:48px;width:100%}
+  /* ---------- geolocation no topo (hero) ---------- */
+  .hero-geo{margin-top:26px;display:grid;gap:12px;background:var(--green-soft);border:2px solid var(--green-dark);border-radius:20px;padding:20px}
+  @media (prefers-color-scheme: dark){ .hero-geo{border-color:var(--green)} }
+  .hero-geo .hero-geo-head strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.28rem;line-height:1.15;color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .hero-geo .hero-geo-head strong{color:var(--green)} }
+  .hero-geo .hero-geo-head span{display:block;margin-top:5px;color:var(--ink-soft);font-size:.98rem;line-height:1.45}
+  .btn-geo-hero{width:100%;font-size:1.22rem;padding:18px 26px;min-height:68px;border-radius:16px;box-shadow:0 10px 24px rgba(20,83,45,.22)}
+  .btn-geo-hero svg{width:24px;height:24px;flex:none}
+  .btn-geo-hero:disabled{opacity:.75;cursor:wait}
+  .hero-geo .geo-note{color:var(--ink-soft);font-size:.9rem;line-height:1.45}
+  .hero-geo .geo-link{align-self:start;justify-self:start;padding-left:0}
+  .hero-geo-status{margin-top:14px;margin-bottom:0}
+  .hero-geo-manual{margin-top:14px;margin-bottom:0}
+  .badge-near{background:var(--amber-soft);color:var(--amber);margin-left:8px}
+  .card .dist{font-size:.88rem;font-weight:800;color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .card .dist{color:var(--green)} }
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px}
+  .card .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  .card h3{font-size:1.25rem}
+  .card .where{color:var(--ink-soft);font-weight:700;font-size:.92rem}
+  .badge{font-size:.75rem;font-weight:800;padding:5px 11px;border-radius:999px;white-space:nowrap}
+  .badge-live{background:var(--green-soft);color:var(--green-dark)}
+  @media (prefers-color-scheme: dark){ .badge-live{color:var(--green)} }
+  .badge-open{background:var(--amber-soft);color:var(--amber)}
+  .card .desc{color:var(--ink-soft);font-size:.95rem}
+  .card .specs{display:flex;gap:6px;flex-wrap:wrap}
+  .card .specs span{background:var(--surface-2);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:700}
+  .card .foot{margin-top:auto;padding-top:8px;display:flex;gap:10px;flex-wrap:wrap}
+  .card.open{border-style:dashed;background:transparent}
+  .empty-note{display:none;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;text-align:center;color:var(--ink-soft)}
+  .cat-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+  .cat-pill{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:800;font-size:.9rem;cursor:pointer;min-height:48px}
+  .cat-pill:hover{border-color:var(--green)}
+  .cat-pill.active{background:var(--green-dark);border-color:var(--green-dark);color:#fff}
+  @media (prefers-color-scheme: dark){ .cat-pill.active{background:var(--green);border-color:var(--green);color:#0c140d} }
+  .card .cat{display:inline-block;background:var(--surface-2);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:800;color:var(--ink)}
+  .card .card-photo{margin:-22px -22px 4px;border-radius:var(--radius) var(--radius) 0 0;overflow:hidden}
+  .card .card-photo img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .card .card-photo2{border-radius:12px;overflow:hidden}
+  .card .card-photo2 img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .card .hours{font-size:.88rem;color:var(--ink-soft);font-weight:700}
+  /* ---------- caoforto ---------- */
+  .caoforto{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+  .caoforto .photos{display:grid;gap:14px}
+  .caoforto .photos figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+  .caoforto .photos img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .caoforto .photos figcaption{font-size:.82rem;color:var(--ink-soft);padding:9px 13px;background:var(--surface)}
+  .caoforto h2{font-size:clamp(1.8rem,3.4vw,2.5rem);margin-top:12px}
+  .caoforto .lead{margin-top:12px;color:var(--ink-soft);font-size:1.05rem}
+  .caoforto .facts{display:flex;gap:22px;flex-wrap:wrap;margin-top:18px}
+  .caoforto .facts strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:1.3rem}
+  .caoforto .facts span{font-size:.83rem;color:var(--ink-soft)}
+  .caoforto .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  @media (max-width:860px){ .caoforto{grid-template-columns:1fr;padding:24px} }
+  /* ---------- indicated trainers ---------- */
+  .pros{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .pro-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column}
+  .pro-card .pro-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .pro-card .pro-body{padding:20px 22px 22px;display:flex;flex-direction:column;gap:9px;flex:1}
+  .pro-card h3{font-size:1.3rem}
+  .pro-card .where{color:var(--ink-soft);font-weight:700;font-size:.92rem}
+  .pro-card .desc{color:var(--ink-soft);font-size:.95rem}
+  .pro-card .specs{display:flex;gap:6px;flex-wrap:wrap}
+  .pro-card .specs span{background:var(--surface-2);border-radius:999px;padding:5px 11px;font-size:.78rem;font-weight:700}
+  .pro-card .foot{margin-top:auto;padding-top:10px;display:flex;gap:10px;flex-wrap:wrap}
+  @media (max-width:860px){ .pros{grid-template-columns:1fr} }
+  /* ---------- photo strip ---------- */
+  .photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .photo-strip figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+  .photo-strip img{width:100%;aspect-ratio:4/3;object-fit:cover}
+  .photo-strip figcaption{padding:12px 16px;font-size:.92rem;color:var(--ink-soft)}
+  .photo-strip figcaption strong{color:var(--ink);display:block;font-size:.98rem}
+  /* ---------- steps ---------- */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
+  .step{padding:26px;border-right:1px solid var(--line)}
+  .step:last-child{border-right:none}
+  .step .n{font-family:"Bricolage Grotesque",sans-serif;font-size:2rem;font-weight:800;color:var(--green)}
+  .step h3{font-size:1.1rem;margin:8px 0 6px}
+  .step p{color:var(--ink-soft);font-size:.95rem}
+  /* ---------- for trainers ---------- */
+  .split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .split img{border-radius:24px;border:1px solid var(--line);width:100%;aspect-ratio:16/8;object-fit:cover}
+  .tick-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:12px}
+  .tick-list li{display:flex;gap:12px;align-items:flex-start}
+  .tick-list .tick{flex:none;width:26px;height:26px;border-radius:50%;background:var(--green-soft);color:var(--green-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.85rem;margin-top:2px}
+  @media (prefers-color-scheme: dark){ .tick-list .tick{color:var(--green)} }
+  /* ---------- pricing ---------- */
+  .plans{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:stretch}
+  .plan{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px;display:flex;flex-direction:column}
+  .plan.premium{border:2px solid var(--green-dark);position:relative}
+  .plan .plan-name{font-weight:800;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft)}
+  .plan .price{font-family:"Bricolage Grotesque",sans-serif;font-size:2.6rem;font-weight:800;margin-top:10px}
+  .plan .price small{font-size:1rem;font-weight:600;color:var(--ink-soft)}
+  .plan .per{color:var(--ink-soft);font-size:.95rem}
+  .plan ul{list-style:none;margin:20px 0;padding:0;display:grid;gap:10px;flex:1}
+  .plan ul li{display:flex;gap:10px;font-size:.97rem}
+  .plan ul li::before{content:"—";color:var(--green);font-weight:800}
+  .plan .ribbon{position:absolute;top:-14px;right:22px;background:var(--green-dark);color:#fff;font-size:.78rem;font-weight:800;padding:6px 14px;border-radius:999px}
+  @media (prefers-color-scheme: dark){ .plan .ribbon{background:var(--green);color:#0c140d} }
+  .plan-note{margin-top:16px;color:var(--ink-soft);font-size:.92rem;text-align:center}
+  /* ---------- form ---------- */
+  .form-box{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:30px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .field{display:grid;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-weight:800;font-size:.88rem}
+  .field input,.field select,.field textarea{padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;min-height:48px;width:100%}
+  .field textarea{min-height:96px;resize:vertical}
+  .radio-row{display:flex;gap:10px;flex-wrap:wrap}
+  .radio-pill{border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 6px;display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-weight:700;min-height:48px}
+  .radio-pill input{accent-color:var(--green);width:20px;height:20px;margin:0 0 0 8px}
+  .radio-pill:has(input:checked){border-color:var(--green-dark);background:var(--green-soft)}
+  .form-result{display:none;margin-top:20px;background:var(--surface-2);border-radius:14px;padding:18px}
+  .form-result pre{white-space:pre-wrap;font:inherit;font-size:.95rem;margin:10px 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px}
+  .field .hint{font-size:.8rem;color:var(--ink-soft);font-weight:600}
+  .photo-guide{margin-top:24px;border:1px dashed var(--line);border-radius:16px;padding:20px;background:var(--bg)}
+  .photo-guide h3{font-size:1.12rem;margin-bottom:8px}
+  .photo-guide p{color:var(--ink-soft);font-size:.95rem}
+  .photo-guide ul{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:.95rem}
+  /* ---------- faq ---------- */
+  .faq{max-width:760px}
+  .faq details{border-bottom:1px solid var(--line);padding:6px 0}
+  .faq summary{cursor:pointer;font-weight:800;font-size:1.05rem;padding:14px 4px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center;min-height:48px}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";font-size:1.4rem;color:var(--green);flex:none}
+  .faq details[open ] summary::after{content:"–"}
+  .faq details p{padding:0 4px 16px;color:var(--ink-soft)}
+  /* ---------- footer ---------- */
+  footer{border-top:1px solid var(--line);padding:36px 0 calc(36px + var(--bottom-pad));margin-top:20px}
+  .foot-grid{display:flex;gap:28px;flex-wrap:wrap;justify-content:space-between}
+  footer p,footer a{font-size:.92rem;color:var(--ink-soft)}
+  footer a{font-weight:700}
+  /* ---------- responsive ---------- */
+  @media (max-width:860px){
+    .hero-grid,.split{grid-template-columns:1fr}
+    .featured{grid-template-columns:1fr;padding:26px}
+    .featured .photo-box .photo img{aspect-ratio:4/3.2}
+    .photo-strip{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:none;border-bottom:1px solid var(--line)}
+    .step:last-child{border-bottom:none}
+    .plans,.form-grid{grid-template-columns:1fr}
+    .navlinks{margin-left:0}
+    section{padding:40px 0}
+  }
+</style>
+<link rel="canonical" href="https://adestrador-brasil.pages.dev/" />
+
+<!-- 2) JSON-LD: o diretório e os profissionais, em formato que o
+     Google entende. O site é um DIRETÓRIO, não um negócio só —
+     por isso é Organization + WebSite + ItemList, e cada
+     profissional é um item da lista (não um LocalBusiness do site).
+     Telefones em formato internacional. Sem telefone onde não há
+     número confirmado. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "name": "Adestrador Brasil",
+      "url": "https://adestrador-brasil.pages.dev/",
+      "description": "Encontre um profissional capacitado, com anos de experiência e boa reputação, perto de você. Cada profissional responde pelo seu próprio trabalho.",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "cadastro@adestradorbrasil.com.br",
+        "contactType": "customer support",
+        "availableLanguage": "Portuguese"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "name": "Adestrador Brasil",
+      "url": "https://adestrador-brasil.pages.dev/"
+    },
+    {
+      "@type": "ItemList",
+      "name": "Profissionais de cães no Adestrador Brasil",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Vilmar José — Funcionaldog",
+            "description": "Adestrador e especialista em comportamento canino desde 1990. Atendimento presencial em Brasília/DF.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "address": { "@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/funcional_dog"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "item": {
+            "@type": "VeterinaryCare",
+            "name": "Cãoforto",
+            "description": "Veterinária comportamental, creche e hotel para cães em Brasília/DF.",
+            "url": "https://caofortonline.com.br",
+            "address": { "@type": "PostalAddress", "addressLocality": "Brasília", "addressRegion": "DF", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/caoforto"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Kelen Sbolli",
+            "description": "Adestradora comportamental em Curitiba e região/PR.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+5541999972754",
+            "address": { "@type": "PostalAddress", "addressLocality": "Curitiba", "addressRegion": "PR", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/kelensbolli"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Erika Heidenreich",
+            "description": "Adestradora comportamental em Barbacena/MG.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+5532988762653",
+            "address": { "@type": "PostalAddress", "addressLocality": "Barbacena", "addressRegion": "MG", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/erikaheidenreichedu"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Uoston Silva",
+            "description": "Adestrador em Salvador/BA.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+557199524419",
+            "address": { "@type": "PostalAddress", "addressLocality": "Salvador", "addressRegion": "BA", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/professordog.uoston"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 6,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Evelyse Athayde",
+            "description": "Esportes caninos em Sorocaba/SP.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "address": { "@type": "PostalAddress", "addressLocality": "Sorocaba", "addressRegion": "SP", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/eve.athayde"]
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<div class="site-head">
+  <div class="app-banner" role="note">
+    <span class="banner-text"><span class="blink-dot" aria-hidden="true"></span><span class="blink-word">NOVIDADE</span> · Inovação para adestradores: vem aí o <strong>aplicativo Adestrador Brasil</strong> — tecnologia feita para quem trabalha com cães.</span>
+    <button type="button" class="btn-geo-top" id="geoBtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false"><path d="M12 21.5s-7.5-6-7.5-11.3a7.5 7.5 0 1 1 15 0C19.5 15.5 12 21.5 12 21.5z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="10" r="2.7" fill="currentColor"/></svg> Perto de mim</button>
+  </div>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brandmark" href="#topo"><img  src="imagens/img-01.webp" decoding="async" alt="" />Adestrador<em>Brasil</em></a>
+    <nav class="navlinks" aria-label="Navegação principal">
+      <a href="#guia">Diretório</a>
+      <a href="#brasilia">Brasília</a>
+      <a href="#faq">Dúvidas</a>
+    </nav>
+  </div>
+</header>
+</div>
+
+<main id="topo">
+
+  <!-- GEOLOCALIZAÇÃO NO TOPO -->
+  <div class="wrap top-geo">
+    <div class="geo-status" id="geoStatus" role="status"></div>
+    <div class="geo-manual" id="geoManual">
+      <p class="gm-msg" id="geoManualMsg"></p>
+      <div class="gm-field">
+        <label for="geoStateSel">Seu estado</label>
+        <select id="geoStateSel"><option value="">Escolha o estado</option></select>
+      </div>
+      <div class="gm-field">
+        <label for="geoCitySel">Sua cidade</label>
+        <select id="geoCitySel"><option value="">Escolha a cidade</option></select>
+      </div>
+      <button type="button" class="btn btn-green" id="geoApply">Mostrar quem está perto</button>
+    </div>
+    <div class="top-geo-row">
+      <p class="geo-note">Toque em <strong>“Perto de mim”</strong>, lá em cima, e permita o acesso à sua localização: o diretório mostra primeiro os profissionais e as vagas da sua cidade e do seu estado. A localização é usada só na hora, nesta página — não fica guardada.</p>
+      <button type="button" class="geo-link" id="geoAlt">ou escolha a cidade manualmente</button>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <h1>Encontre um <span class="hl">profissional capacitado</span>, com anos de experiência e boa reputação, perto de você</h1>
+        <p class="sub">Um diretório de quem trabalha com cães no Brasil inteiro: adestradores, passeadores, creches, hospedagem, pet sitter, banho e tosa e muito mais — na sua cidade. Você escolhe o que o seu cão precisa, conhece o perfil de quem atende aí e fala direto com o profissional, sem intermediário.</p>
+        <form class="searchbox" id="heroSearch">
+          <label for="heroCity">O que você procura e onde?</label>
+          <div class="search-row">
+            <select id="heroCat" aria-label="Tipo de profissional">
+              <option value="">Todos os profissionais</option>
+            </select>
+            <input type="text" id="heroCity" placeholder="Sua cidade — ex.: Brasília" autocomplete="off" />
+            <select id="heroState" aria-label="Estado">
+              <option value="">Todos os estados</option>
+            </select>
+            <button type="submit" class="btn btn-green">Buscar</button>
+          </div>
+        </form>
+        <div class="hero-facts">
+          <div><strong>8 tipos</strong><span>de profissionais e serviços para cães</span></div>
+        </div>
+      </div>
+      <figure style="margin:0">
+        <div class="hero-photo">
+          <img  src="imagens/img-02.webp" decoding="async" loading="lazy" alt="Adestrador trabalhando com um cão pastor-belga malinois sentado e atento em um campo gramado" />
+          <figcaption>Treino de obediência ao ar livre: atenção e vínculo entre o cão e quem conduz.</figcaption>
+        </div>
+      </figure>
+    </div>
+  </div>
+
+  <!-- FEATURED: BRASÍLIA -->
+  <section id="brasilia" style="padding-top:8px">
+    <div class="wrap">
+      <div class="featured">
+        <div class="photo-box">
+          <div class="photo">
+            <img  src="imagens/img-03.webp" decoding="async" loading="lazy" alt="Vilmar José, adestrador de Brasília, de blazer azul segurando um cão Yorkshire no colo" />
+          </div>
+          <div class="logo-strip">
+            <img  src="imagens/img-04.webp" decoding="async" loading="lazy" alt="Logomarca refinada da Funcionaldog — cabeça de bulldog campeiro com o nome da empresa e o símbolo ®" />
+            <span>Funcionaldog<br />Brasília · DF</span>
+          </div>
+        </div>
+        <div>
+          <span class="city-tag">Brasília · DF — a capital do Brasil, primeira da lista</span>
+          <h2>Vilmar José — Funcionaldog</h2>
+          <p class="quote">“Prazer, eu sou Vilmar José, adestrador e aprendiz a vida inteira.”</p>
+          <p class="bio">Adestrador profissional desde 1990 e fundador da Funcionaldog, criada em 2007. Especialista em cães de ambientes internos — apartamentos e casas —, em obediência, comportamento e educação de filhotes. “Trinta e cinco anos não são um curso online de trinta e cinco dias.”</p>
+          <div class="nums">
+            <div><strong>+35 anos</strong><span>de profissão</span></div>
+            <div><strong>+2.000 casos</strong><span>em ambientes internos</span></div>
+            <div><strong>Desde 2007</strong><span>à frente da Funcionaldog</span></div>
+          </div>
+          <div class="chips">
+            <span>Obediência</span><span>Comportamento</span><span>Educação de filhotes</span>
+            <span>Ansiedade por separação</span><span>Reatividade</span><span>Xixi e cocô no lugar certo</span>
+          </div>
+          <div class="actions">
+            <a class="btn btn-amber" href="https://www.instagram.com/funcional_dog" target="_blank" rel="noopener">Ver o perfil @funcional_dog</a>
+            <a class="btn btn-ghostlight" href="#guia">Ver no diretório abaixo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALSO IN BRASÍLIA: CÃOFORTO -->
+  <section id="caoforto" style="padding-top:0">
+    <div class="wrap">
+      <div class="caoforto">
+        <div class="photos">
+          <figure>
+            <img  src="imagens/img-05.webp" decoding="async" loading="lazy" alt="Quatro cães felizes sentados na grama e nas pedras da área externa da Cãoforto, em Brasília" />
+            <figcaption>Área externa da Cãoforto — cães soltos, separados por grau de socialização e afinidade.</figcaption>
+          </figure>
+          <figure>
+            <img  src="imagens/img-06.webp" decoding="async" loading="lazy" alt="Cães de vários portes descansando em frente à casinha laranja e à área com água da Cãoforto, foto como aparece no Google" />
+            <figcaption>Foto da Cãoforto como aparece no Google — hospedagem e descanso em área ampla.</figcaption>
+          </figure>
+        </div>
+        <div>
+          <span class="badge badge-live">Brasília · DF — Park Way / Arniqueiras</span>
+          <h2>Cãoforto — Hotel e Veterinária</h2>
+          <p class="lead"><strong>Veterinária comportamental, creche e hotel para cães</strong> em Brasília. Fundada em 2009, a Cãoforto atende cães de todos os portes no Park Way / Arniqueiras (perto de Águas Claras), com médico veterinário comportamental 24 horas — o fundador Daniel Braga —, avaliação comportamental e período de adaptação antes da primeira hospedagem ou da creche.</p>
+          <div class="facts">
+            <div><strong>Desde 2009</strong><span>creche e hotel em Brasília</span></div>
+            <div><strong>5.000 m²</strong><span>de área total, com áreas de convivência</span></div>
+            <div><strong>Veterinário 24h</strong><span>médico veterinário comportamental</span></div>
+          </div>
+          <div class="chips" style="margin-top:18px">
+            <span style="border-color:var(--line);color:var(--ink)">Veterinária comportamental</span>
+            <span style="border-color:var(--line);color:var(--ink)">Creche</span>
+            <span style="border-color:var(--line);color:var(--ink)">Hotel / Hospedagem</span>
+            <span style="border-color:var(--line);color:var(--ink)">Avaliação comportamental</span>
+            <span style="border-color:var(--line);color:var(--ink)">Banho e tosa para hóspedes</span>
+          </div>
+          <p class="lead" style="font-size:.95rem;margin-top:14px">Horário de atendimento: segunda a sexta, das 7h às 19h · sábado, das 8h às 18h. Os cães ficam soltos durante o dia, em grupos por socialização e afinidade, com estímulo físico, mental, interação social e descanso.</p>
+          <div class="actions">
+            <a class="btn btn-green" href="http://www.caofortonline.com.br/" target="_blank" rel="noopener">Visitar o site da Cãoforto</a>
+            <a class="btn btn-outline" href="https://www.instagram.com/caoforto/" target="_blank" rel="noopener">@caoforto no Instagram</a>
+            <a class="btn btn-outline" href="#guia">Ver no diretório abaixo</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DIRECTORY -->
+  <section id="guia">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Diretório por estados e capitais — encontre o profissional que você precisa</h2>
+        <p>O diretório é organizado por <strong>estados e capitais</strong> — e, como manda a capital do país, a lista começa por <strong>Brasília</strong>: o primeiro nome é o Vilmar José (Funcionaldog) e, também em Brasília, a <strong>Cãoforto — veterinária comportamental, creche e hotel</strong> no Park Way / Arniqueiras. Também já estão no diretório: <strong>Kelen Sbolli</strong>, em Curitiba (PR), <strong>Erika Heidenreich</strong>, em Barbacena (MG), e <strong>Uoston Silva</strong>, o Professor Dog, em Salvador (BA). Depois vêm as outras capitais, em ordem de estado. E não é só adestramento: dá para procurar por tipo de serviço — <strong>adestradores, passeadores, creches, hospedagem, creche e hotel, veterinária comportamental, pet sitter, banho e tosa</strong> e outros profissionais que cuidam de cães. Capital sem profissional aparece como “vaga aberta”, esperando quem trabalha com cães na cidade.</p>
+      </div>
+      <div class="cat-row" id="catRow" role="group" aria-label="Tipos de profissionais"></div>
+      <div class="dir-tools">
+        <input type="text" id="dirSearch" placeholder="Buscar por cidade, nome, serviço ou especialidade…" aria-label="Buscar no diretório" />
+        <select id="dirCat" aria-label="Filtrar por tipo de profissional"><option value="">Todos os profissionais</option></select>
+        <select id="dirState" aria-label="Filtrar por estado"><option value="">Todos os estados</option></select>
+        <select id="dirStatus" aria-label="Filtrar por situação">
+          <option value="">Todas as cidades</option>
+          <option value="live">Com profissional</option>
+          <option value="open">Vaga aberta</option>
+        </select>
+      </div>
+      <div class="grid" id="dirGrid"></div>
+      <div class="empty-note" id="dirEmpty">
+        <strong>Nenhum profissional encontrado com esse filtro.</strong><br />
+        Tente limpar a busca.
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Como funciona para quem tem um cão</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><div class="n">1</div><h3>Escolha o que você precisa</h3><p>Adestramento, passeio, creche, hospedagem, pet sitter ou banho e tosa — e a sua cidade. Use a busca no topo da página ou os botões do diretório.</p></div>
+        <div class="step"><div class="n">2</div><h3>Conheça o profissional</h3><p>Veja experiência, especialidades e o perfil público de quem atende aí antes de chamar. Sem cadastro, sem taxa para você.</p></div>
+        <div class="step"><div class="n">3</div><h3>Fale direto com ele</h3><p>O contato é direto com o profissional, pelo perfil dele. O Adestrador Brasil só faz a ponte — quem cuida do seu cão é ele, e cada profissional responde pelo seu próprio trabalho.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PHOTO STRIP: DIVERSITY -->
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2>Para cães de todos os tamanhos — e para todo tipo de necessidade</h2>
+        <p>Do filhote que acabou de chegar ao grandão que puxa no passeio: o trabalho com cães é técnico, é profissional e é para todo mundo. É esse o padrão dos profissionais que entram no diretório.</p>
+      </div>
+      <div class="photo-strip">
+        <figure>
+          <img  src="imagens/img-07.webp" decoding="async" loading="lazy" alt="Passeador caminhando por uma rua com cinco cães de tamanhos diferentes, dos grandes aos pequenos dachshunds" />
+          <figcaption><strong>Passeio em grupo</strong>Cães grandes e pequenos na mesma saída, cada um no seu ritmo — passeador também é técnico.</figcaption>
+        </figure>
+        <figure>
+          <img  src="imagens/img-08.webp" decoding="async" loading="lazy" alt="Mulher passeando com um cão pequeno da raça parson russell terrier, de peitoral, por uma calçada na cidade" />
+          <figcaption><strong>Passeio na cidade</strong>Cão pequeno também precisa de rotina, guia e regra — tamanho não muda a técnica.</figcaption>
+        </figure>
+        <figure>
+          <img  src="imagens/img-09.webp" decoding="async" loading="lazy" alt="Mulher sorrindo enquanto segura um filhote pequeno no colo, junto ao ombro" />
+          <figcaption><strong>Educação de filhotes</strong>O trabalho começa cedo: filhote bem conduzido vira um cão adulto equilibrado.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="sec-head"><h2>Dúvidas frequentes</h2></div>
+      <div class="faq">
+        <details>
+          <summary>Sou pessoa com um cão. Pago alguma coisa para usar o diretório?</summary>
+          <p>Não. O diretório é gratuito para quem procura um profissional. Você fala direto com quem atende na sua cidade e combina tudo com ele.</p>
+        </details>
+        <details>
+          <summary>Que profissionais eu encontro no diretório?</summary>
+          <p>Adestradores, passeadores, creches, hospedagem, pet sitter, banho e tosa e outros profissionais que trabalham com cães. É só filtrar pelo tipo de serviço e pela sua cidade.</p>
+        </details>
+        <details>
+          <summary>Por que Brasília aparece primeiro no diretório?</summary>
+          <p>Porque a lista do diretório é organizada por estados e capitais — e começa por Brasília, a capital do país, que foi a primeira capital a ter um profissional cadastrado. Outras cidades já entraram, como Curitiba, com a Kelen Sbolli, Barbacena, com a Erika Heidenreich, Salvador, com o Uoston Silva, e Sorocaba, com a Evelyse Athayde — e as vagas das demais capitais estão sendo abertas agora.</p>
+        </details>
+        <details>
+          <summary>Posso ter mais de uma cidade?</summary>
+          <p>Se você atende em mais de uma cidade, escreva para <a href="mailto:cadastro@adestradorbrasil.com.br">cadastro@adestradorbrasil.com.br</a> e a gente combina a melhor forma de apresentar sua área de atendimento.</p>
+        </details>
+        <details>
+          <summary>Por que a minha foto pode não ser publicada?</summary>
+          <p>Porque foto sem enquadramento não entra no ar. Foto cortando a cabeça, as mãos ou o cão, foto borrada, escura ou print de tela não é publicada — a equipe pede outra, bem enquadrada, antes de colocar o seu perfil no ar. É o padrão de qualidade do diretório, igual para todo mundo.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div>
+      <p><strong style="color:var(--ink)">Adestrador Brasil</strong> — adestradorbrasil.com.br</p>
+      <p>Um diretório de profissionais de cães — adestradores, passeadores, creches e mais — cidade por cidade.</p>
+    </div>
+    <div>
+      <p>Comece pela capital</p>
+      <p><a href="#brasilia">Brasília · DF — primeiro da lista</a></p>
+    </div>
+    <div>
+      <p>Trabalha com cães?</p>
+      <p><a href="mailto:cadastro@adestradorbrasil.com.br">cadastro@adestradorbrasil.com.br</a></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+  var STATES = ["AC","AL","AP","AM","BA","CE","DF","ES","GO","MA","MT","MS","MG","PA","PB","PR","PE","PI","RJ","RN","RS","RO","RR","SC","SP","SE","TO"];
+  var CATEGORIES = ["Adestrador","Passeador","Creche","Hospedagem","Creche e Hotel","Veterinária comportamental","Pet sitter","Banho e tosa","Outro serviço para cães","Esportes caninos"];
+
+  var STATE_NAMES = { AC:"Acre", AL:"Alagoas", AP:"Amapá", AM:"Amazonas", BA:"Bahia", CE:"Ceará", DF:"Distrito Federal", ES:"Espírito Santo", GO:"Goiás", MA:"Maranhão", MT:"Mato Grosso", MS:"Mato Grosso do Sul", MG:"Minas Gerais", PA:"Pará", PB:"Paraíba", PR:"Paraná", PE:"Pernambuco", PI:"Piauí", RJ:"Rio de Janeiro", RN:"Rio Grande do Norte", RS:"Rio Grande do Sul", RO:"Rondônia", RR:"Roraima", SC:"Santa Catarina", SP:"São Paulo", SE:"Sergipe", TO:"Tocantins" };
+
+  /* A lista é organizada por estados e capitais: Brasília, a capital do país,
+     vem primeiro — e as demais capitais seguem em ordem de estado (UF). */
+  var ENTRIES = [
+    { status:"live", cat:"Adestrador", name:"Vilmar José — Funcionaldog", city:"Brasília", uf:"DF",
+      desc:"Adestrador desde 1990, fundador da Funcionaldog (2007). Especialista em cães de ambientes internos, com mais de 2.000 casos em apartamentos.",
+      specs:["Obediência","Comportamento","Filhotes","Ansiedade por separação"],
+      link:"https://www.instagram.com/funcional_dog", linkText:"@funcional_dog no Instagram" },
+    { status:"live", cat:"Creche e Hotel", name:"Cãoforto — Hotel e Veterinária", city:"Brasília", uf:"DF",
+      location:"Park Way · Arniqueiras — Brasília · DF",
+      desc:"Veterinária comportamental, creche e hotel para cães de todos os portes, desde 2009. Médico veterinário comportamental 24 horas, avaliação comportamental e adaptação, 5.000 m² com áreas de convivência e cães soltos durante o dia, separados por socialização e afinidade.",
+      specs:["Veterinária comportamental","Creche","Hotel","Veterinário 24h","5.000 m²","Desde 2009"],
+      hours:"Atendimento: seg. a sex. 7h–19h · sáb. 8h–18h",
+      photo:"imagens/img-10.webp", photoAlt:"Cães felizes na área externa gramada da Cãoforto, em Brasília",
+      photo2:"imagens/img-11.webp", photo2Alt:"Cães descansando em frente à casinha laranja da Cãoforto",
+      link:"http://www.caofortonline.com.br/", linkText:"Site oficial da Cãoforto",
+      link2:"https://www.instagram.com/caoforto/", link2Text:"@caoforto no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Kelen Sbolli — Vita Canis", city:"Curitiba", uf:"PR",
+      location:"Curitiba e região · PR",
+      desc:"Adestradora comportamental desde 2012, com mais de 750 cães atendidos. Especialista em comportamento canino e mestre em farmacologia, à frente da Vita Canis Adestramento e autora do livro “Histórias de uma Adestradora”.",
+      specs:["Adestramento comportamental","Comportamento","Desde 2012","+750 cães","Vita Canis"],
+      photo:"imagens/img-12.webp", photoAlt:"Kelen Sbolli treinando um cão pequeno preto na grama, em Curitiba",
+      link:"https://wa.me/5541999972754", linkText:"WhatsApp (41) 99997-2754",
+      link2:"https://www.instagram.com/kelensbolli", link2Text:"@kelensbolli no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Erika Heidenreich", city:"Barbacena", uf:"MG",
+      location:"Barbacena · MG",
+      desc:"Adestradora comportamental com metodologia baseada no bem-estar do cão. São 15 anos de experiência atendendo em Barbacena e região.",
+      specs:["Adestramento comportamental","Comportamento","Bem-estar","15 anos de experiência"],
+      photo:"imagens/img-13.webp", photoAlt:"Erika Heidenreich com um spitz alemão branco no colo, em Barbacena", photoPos:"center 62%",
+      link:"https://wa.me/5532988762653", linkText:"WhatsApp (32) 98876-2653",
+      link2:"https://www.instagram.com/erikaheidenreichedu", link2Text:"@erikaheidenreichedu no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Uoston Silva — Professor Dog", city:"Salvador", uf:"BA",
+      location:"Salvador · BA",
+      desc:"Adestrador especialista em comportamento canino, com aulas presenciais em Salvador e online — mais de 5.000 alunos. Treinamento e modificação comportamental e comunicação com o cão. Site: professordog.net.",
+      specs:["Adestramento comportamental","Treinamento e modificação comportamental","Comunicação com o cão","Aulas presenciais e online","+5.000 alunos"],
+      photo:"imagens/img-14.webp", photoAlt:"Uoston Silva, o Professor Dog, treinando um cão branco ao ar livre em Salvador", photoPos:"center 85%",
+      link:"https://wa.me/557199524419", linkText:"WhatsApp (71) 99524-419",
+      link2:"https://www.instagram.com/professordog.uoston", link2Text:"@professordog.uoston no Instagram" },
+    { status:"live", cat:"Esportes caninos", name:"Evelyse Athayde", city:"Sorocaba", uf:"SP",
+      location:"Sorocaba · SP",
+      desc:"A Evelyse trabalha com esportes caninos ao lado dos cães dela — Joy, Ralf, Star, Luna e Suri: frisbee, DogDance, truques, natação e diving dogs.",
+      specs:["Frisbee","DogDance","Truques","Natação","Diving dogs"],
+      photo:"imagens/img-15.webp",
+      photoAlt:"Evelyse Athayde ajoelhada na grama recebendo a pata da sua border collie Joy",
+      link:"https://www.instagram.com/eve.athayde", linkText:"@eve.athayde no Instagram" },
+    { status:"open", cat:"Adestrador", city:"Rio Branco", uf:"AC", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Maceió", uf:"AL", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Macapá", uf:"AP", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Manaus", uf:"AM", specs:[] },
+    { status:"open", cat:"Creche", city:"Salvador", uf:"BA", specs:[] },
+    { status:"open", cat:"Pet sitter", city:"Fortaleza", uf:"CE", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Vitória", uf:"ES", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Goiânia", uf:"GO", specs:[] },
+    { status:"open", cat:"Adestrador", city:"São Luís", uf:"MA", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Cuiabá", uf:"MT", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Campo Grande", uf:"MS", specs:[] },
+    { status:"open", cat:"Banho e tosa", city:"Belo Horizonte", uf:"MG", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Belém", uf:"PA", specs:[] },
+    { status:"open", cat:"Adestrador", city:"João Pessoa", uf:"PB", specs:[] },
+    { status:"open", cat:"Hospedagem", city:"Curitiba", uf:"PR", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Recife", uf:"PE", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Teresina", uf:"PI", specs:[] },
+    { status:"open", cat:"Creche", city:"Rio de Janeiro", uf:"RJ", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Natal", uf:"RN", specs:[] },
+    { status:"open", cat:"Passeador", city:"Porto Alegre", uf:"RS", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Porto Velho", uf:"RO", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Boa Vista", uf:"RR", specs:[] },
+    { status:"open", cat:"Hospedagem", city:"Florianópolis", uf:"SC", specs:[] },
+    { status:"open", cat:"Passeador", city:"São Paulo", uf:"SP", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Aracaju", uf:"SE", specs:[] },
+    { status:"open", cat:"Adestrador", city:"Palmas", uf:"TO", specs:[] }
+  ];
+
+  /* Coordenadas das cidades do diretório — usadas só para ordenar a lista
+     pela proximidade de quem visita. A localização de quem visita fica só
+     na memória desta página, enquanto ela está aberta: nada é guardado. */
+  var COORDS = {
+    "Brasília|DF": [-15.7939,-47.8828],
+    "Curitiba|PR": [-25.4284,-49.2733],
+    "Barbacena|MG": [-21.2253,-43.7736],
+    "Rio Branco|AC": [-9.9747,-67.8100],
+    "Maceió|AL": [-9.6498,-35.7089],
+    "Macapá|AP": [0.0350,-51.0705],
+    "Manaus|AM": [-3.1190,-60.0217],
+    "Salvador|BA": [-12.9777,-38.5016],
+    "Fortaleza|CE": [-3.7275,-38.5275],
+    "Vitória|ES": [-20.3155,-40.3128],
+    "Goiânia|GO": [-16.6869,-49.2648],
+    "São Luís|MA": [-2.5387,-44.2825],
+    "Cuiabá|MT": [-15.6014,-56.0979],
+    "Campo Grande|MS": [-20.4697,-54.6201],
+    "Belo Horizonte|MG": [-19.9167,-43.9345],
+    "Belém|PA": [-1.4558,-48.4902],
+    "João Pessoa|PB": [-7.1195,-34.8450],
+    "Recife|PE": [-8.0476,-34.8770],
+    "Teresina|PI": [-5.0892,-42.8016],
+    "Rio de Janeiro|RJ": [-22.9068,-43.1729],
+    "Natal|RN": [-5.7945,-35.2110],
+    "Porto Alegre|RS": [-30.0346,-51.2177],
+    "Porto Velho|RO": [-8.7608,-63.8999],
+    "Boa Vista|RR": [2.8235,-60.6758],
+    "Florianópolis|SC": [-27.5954,-48.5480],
+    "São Paulo|SP": [-23.5505,-46.6333],
+    "Sorocaba|SP": [-23.5015,-47.4526],
+    "Aracaju|SE": [-10.9472,-37.0731],
+    "Palmas|TO": [-10.1844,-48.3336]
+  };
+  var userLoc=null;
+  function distKm(lat1,lon1,lat2,lon2){
+    var p=Math.PI/180;
+    var a=Math.sin((lat2-lat1)*p/2)*Math.sin((lat2-lat1)*p/2)+Math.cos(lat1*p)*Math.cos(lat2*p)*Math.sin((lon2-lon1)*p/2)*Math.sin((lon2-lon1)*p/2);
+    return 6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+  }
+  function entryDist(e){
+    if(!userLoc) return null;
+    var c=COORDS[e.city+"|"+e.uf];
+    if(!c) return null;
+    return distKm(userLoc.lat,userLoc.lon,c[0],c[1]);
+  }
+
+  function fillStates(sel, withEmpty){
+    if(withEmpty){ var o=document.createElement("option"); o.value=""; o.textContent="Todos os estados"; sel.appendChild(o); }
+    STATES.forEach(function(uf){ var op=document.createElement("option"); op.value=uf; op.textContent=uf; sel.appendChild(op); });
+  }
+  var heroState=document.getElementById("heroState");
+  var heroCat=document.getElementById("heroCat");
+  var dirState=document.getElementById("dirState");
+  var dirCat=document.getElementById("dirCat");
+  STATES.forEach(function(uf){
+    [heroState, dirState].forEach(function(sel){
+      var op=document.createElement("option"); op.value=uf; op.textContent=uf; sel.appendChild(op);
+    });
+  });
+  CATEGORIES.forEach(function(c){
+    [heroCat, dirCat].forEach(function(sel){
+      if(!sel) return;
+      var op=document.createElement("option"); op.value=c; op.textContent=c; sel.appendChild(op);
+    });
+  });
+
+  var grid=document.getElementById("dirGrid");
+  var emptyNote=document.getElementById("dirEmpty");
+  var dirSearch=document.getElementById("dirSearch");
+  var dirStatus=document.getElementById("dirStatus");
+  var catRow=document.getElementById("catRow");
+
+  function norm(s){ return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,""); }
+
+  function syncPills(){
+    catRow.querySelectorAll(".cat-pill").forEach(function(b){
+      b.classList.toggle("active", b.getAttribute("data-cat")===dirCat.value);
+    });
+  }
+  var allPill=document.createElement("button");
+  allPill.type="button"; allPill.className="cat-pill active"; allPill.setAttribute("data-cat",""); allPill.textContent="Todos";
+  catRow.appendChild(allPill);
+  CATEGORIES.slice(0,8).forEach(function(c){
+    var b=document.createElement("button");
+    b.type="button"; b.className="cat-pill"; b.setAttribute("data-cat",c); b.textContent=c==="Adestrador"?"Adestradores":c==="Passeador"?"Passeadores":c==="Creche"?"Creches":c;
+    catRow.appendChild(b);
+  });
+  catRow.querySelectorAll(".cat-pill").forEach(function(b){
+    b.addEventListener("click", function(){
+      dirCat.value=b.getAttribute("data-cat");
+      syncPills(); render();
+    });
+  });
+
+  function render(){
+    var q=norm(dirSearch.value), uf=dirState.value, st=dirStatus.value, cat=dirCat.value;
+    var shown=0;
+    grid.innerHTML="";
+    var matched=ENTRIES.filter(function(e){
+      var stateName=STATE_NAMES[e.uf]||"";
+      var hay=norm((e.name||"")+" "+e.cat+" "+e.city+" "+e.uf+" "+stateName+" capital "+(e.location||"")+" "+(e.desc||"")+" "+e.specs.join(" "));
+      if(q && hay.indexOf(q)===-1) return false;
+      if(uf && e.uf!==uf) return false;
+      if(st && e.status!==st) return false;
+      if(cat && e.cat!==cat && e.specs.indexOf(cat)===-1 && !(cat==="Creche" && e.cat==="Creche e Hotel") && !(cat==="Hospedagem" && (e.cat==="Creche e Hotel" || e.specs.indexOf("Hotel")!==-1))) return false;
+      return true;
+    });
+    if(userLoc){
+      matched.sort(function(a,b){
+        var da=entryDist(a), db=entryDist(b);
+        if(da===null && db===null) return 0;
+        if(da===null) return 1;
+        if(db===null) return -1;
+        if(Math.abs(da-db)>1) return da-db;
+        if(a.status!==b.status) return a.status==="live" ? -1 : 1;
+        return 0;
+      });
+    }
+    matched.forEach(function(e){
+      var stateName=STATE_NAMES[e.uf]||"";
+      shown++;
+      var card=document.createElement("article");
+      card.className="card"+(e.status==="open"?" open":"");
+      var specsHtml=e.specs.map(function(s){return "<span>"+s+"</span>";}).join("");
+      if(e.status==="live"){
+        var photoHtml=e.photo?'<div class="card-photo"><img alt="" /></div>':"";
+        var photo2Html=e.photo2?'<div class="card-photo2"><img alt="" /></div>':"";
+        var hoursHtml=e.hours?'<p class="hours"></p>':"";
+        card.innerHTML=photoHtml+'<div class="top"><div><h3></h3><div class="where"></div></div><span class="badge badge-live">Com profissional</span></div>'+
+          '<div><span class="cat"></span></div>'+
+          '<p class="desc"></p><div class="specs">'+specsHtml+'</div>'+hoursHtml+photo2Html+
+          '<div class="foot"><a class="btn btn-green btn-sm" target="_blank" rel="noopener">Ver perfil</a></div>';
+        card.querySelector("h3").textContent=e.name;
+        card.querySelector(".where").textContent=e.location||(e.city+" · "+e.uf+" — capital do Brasil");
+        card.querySelector(".cat").textContent=e.cat;
+        card.querySelector(".desc").textContent=e.desc;
+        if(e.hours) card.querySelector(".hours").textContent=e.hours;
+        if(e.photo){ var im=card.querySelector(".card-photo img"); im.src=e.photo; im.alt=e.photoAlt||""; if(e.photoPos) im.style.objectPosition=e.photoPos; }
+        if(e.photo2){ var im2=card.querySelector(".card-photo2 img"); im2.src=e.photo2; im2.alt=e.photo2Alt||""; }
+        var a=card.querySelector("a"); a.href=e.link; a.textContent=e.linkText;
+        if(e.link2){
+          var a2=document.createElement("a");
+          a2.className="btn btn-outline btn-sm"; a2.target="_blank"; a2.rel="noopener";
+          a2.href=e.link2; a2.textContent=e.link2Text||"Instagram";
+          card.querySelector(".foot").appendChild(a2);
+        }
+      } else {
+        card.innerHTML='<div class="top"><div><h3></h3><div class="where"></div></div><span class="badge badge-open">Vaga aberta</span></div>'+
+          '<div><span class="cat"></span></div>'+
+          '<p class="desc"></p>'+
+          '<div class="foot"></div>';
+        card.querySelector("h3").textContent=e.cat+" em "+e.city;
+        card.querySelector(".where").textContent=e.city+" · "+e.uf+" — capital de "+stateName;
+        card.querySelector(".cat").textContent=e.cat;
+        card.querySelector(".desc").textContent=e.desc || ("A capital de "+stateName+" ainda não tem "+e.cat.toLowerCase()+" no diretório.");
+      }
+      var cardDist=entryDist(e);
+      if(cardDist!==null){
+        var distP=document.createElement("p");
+        distP.className="dist";
+        distP.textContent = cardDist<1 ? "Bem aqui — na sua cidade" : (cardDist<15 ? "Na sua cidade ou bem pertinho — a cerca de "+Math.max(1,Math.round(cardDist))+" km de você" : "A cerca de "+Math.round(cardDist)+" km de você");
+        card.insertBefore(distP, card.querySelector(".foot"));
+        if(cardDist<=50){
+          var nearBadge=document.createElement("span");
+          nearBadge.className="badge badge-near";
+          nearBadge.textContent="Perto de você";
+          card.querySelector(".cat").parentNode.appendChild(nearBadge);
+        }
+      }
+      grid.appendChild(card);
+    });
+    emptyNote.style.display = shown===0 ? "block" : "none";
+  }
+  [dirSearch].forEach(function(el){ el.addEventListener("input", render); });
+  [dirState, dirStatus].forEach(function(el){ el.addEventListener("change", render); });
+  dirCat.addEventListener("change", function(){ syncPills(); render(); });
+  render();
+
+  /* ---------- geolocalização: "Perto de mim" ---------- */
+  var geoBtn=document.getElementById("geoBtn");
+  var geoStatus=document.getElementById("geoStatus");
+  var geoManual=document.getElementById("geoManual");
+  var geoManualMsg=document.getElementById("geoManualMsg");
+  var geoStateSel=document.getElementById("geoStateSel");
+  var geoCitySel=document.getElementById("geoCitySel");
+  var geoApply=document.getElementById("geoApply");
+  var geoAlt=document.getElementById("geoAlt");
+
+  STATES.forEach(function(uf){
+    var op=document.createElement("option"); op.value=uf; op.textContent=uf+" — "+STATE_NAMES[uf]; geoStateSel.appendChild(op);
+  });
+  function fillGeoCities(){
+    geoCitySel.innerHTML="";
+    var first=document.createElement("option"); first.value=""; first.textContent="Escolha a cidade"; geoCitySel.appendChild(first);
+    var seen={}, cities=[];
+    ENTRIES.forEach(function(e){
+      if(e.uf===geoStateSel.value && !seen[e.city]){ seen[e.city]=true; cities.push(e.city); }
+    });
+    cities.sort();
+    cities.forEach(function(c){ var op=document.createElement("option"); op.value=c; op.textContent=c; geoCitySel.appendChild(op); });
+  }
+  geoStateSel.addEventListener("change", fillGeoCities);
+
+  function showGeoStatus(msg){
+    geoStatus.innerHTML="";
+    var span=document.createElement("span"); span.textContent=msg; geoStatus.appendChild(span);
+    var b=document.createElement("button");
+    b.type="button"; b.className="geo-clear"; b.textContent="Ver a lista completa";
+    b.addEventListener("click", function(){
+      userLoc=null; geoStatus.style.display="none"; geoManual.style.display="none"; render();
+    });
+    geoStatus.appendChild(b);
+    geoStatus.style.display="flex";
+  }
+  function showGeoManual(msg){
+    geoManualMsg.textContent=msg;
+    geoManual.style.display="flex";
+    geoManual.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+  function nearestEntry(){
+    var best=null, bd=null;
+    ENTRIES.forEach(function(e){ var d=entryDist(e); if(d!==null && (bd===null || d<bd)){ bd=d; best=e; } });
+    return best;
+  }
+  var geoBtnLabel=geoBtn.innerHTML;
+  geoBtn.addEventListener("click", function(){
+    if(!("geolocation" in navigator)){
+      showGeoManual("Este aparelho não informou a localização. Sem problema: escolha o seu estado e a sua cidade aqui embaixo.");
+      return;
+    }
+    geoBtn.disabled=true;
+    geoBtn.textContent="Buscando a sua localização…";
+    navigator.geolocation.getCurrentPosition(function(pos){
+      geoBtn.disabled=false; geoBtn.innerHTML=geoBtnLabel;
+      userLoc={lat:pos.coords.latitude, lon:pos.coords.longitude};
+      geoManual.style.display="none";
+      render();
+      var near=nearestEntry();
+      showGeoStatus(near ? ("Você está perto de "+near.city+" · "+near.uf+" — mostrando primeiro os profissionais e as vagas da sua cidade e do seu estado. A sua localização não fica guardada.") : "Localização encontrada — mostrando primeiro quem está mais perto de você.");
+      document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+    }, function(){
+      geoBtn.disabled=false; geoBtn.innerHTML=geoBtnLabel;
+      showGeoManual("Não foi possível usar a sua localização — a permissão não foi dada ou o sinal falhou. Sem problema: escolha o seu estado e a sua cidade aqui:");
+    }, {timeout:12000, maximumAge:600000});
+  });
+  geoAlt.addEventListener("click", function(){
+    showGeoManual("Escolha o seu estado e a sua cidade para ver primeiro quem atende perto de você:");
+  });
+  geoApply.addEventListener("click", function(){
+    var city=geoCitySel.value, uf=geoStateSel.value;
+    if(!uf){ geoStateSel.focus(); return; }
+    if(!city){ geoCitySel.focus(); return; }
+    var c=COORDS[city+"|"+uf];
+    if(!c) return;
+    userLoc={lat:c[0], lon:c[1]};
+    geoManual.style.display="none";
+    render();
+    showGeoStatus("Mostrando primeiro quem está em "+city+" · "+uf+" e na região — profissionais e vagas da sua cidade e do seu estado vêm primeiro.");
+    document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+  });
+
+  document.getElementById("heroSearch").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    dirSearch.value=document.getElementById("heroCity").value;
+    dirState.value=heroState.value;
+    dirCat.value=heroCat.value;
+    syncPills();
+    render();
+    document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+  });
+
+})();
+</script>
+</body>
+</html>

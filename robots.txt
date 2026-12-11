@@ -1,0 +1,18 @@
+# robots.txt — Adestrador Brasil (Cloudflare Pages)
+# ============================================================
+# ONDE COLAR: na pasta do deploy, junto com index.html, _headers
+# e og-image.jpg. Este arquivo NÃO existe hoje no projeto — é novo.
+# O QUE FAZ: diz aos buscadores que podem ler o site e onde está
+# o mapa do site (sitemap.xml).
+# DEPOIS DE SUBIR: conferir no navegador
+# https://adestrador-brasil.pages.dev/robots.txt
+# ============================================================
+
+User-agent: *
+Allow: /
+
+Sitemap: https://adestrador-brasil.pages.dev/sitemap.xml
+
+# QUANDO O DOMÍNIO PRÓPRIO ESTIVER NO AR (adestradorbrasil.com.br):
+# trocar a linha Sitemap acima por:
+# Sitemap: https://adestradorbrasil.com.br/sitemap.xml

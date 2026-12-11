@@ -1,0 +1,31 @@
+# _redirects — Adestrador Brasil (Cloudflare Pages)
+# ============================================================
+# ONDE COLAR: na pasta do deploy, junto com index.html, _headers,
+# robots.txt, sitemap.xml e og-image.jpg.
+# O QUE FAZ: redirecionamentos permanentes (301). A ordem importa:
+# a primeira regra que bate é a que vale.
+# LIMITE DO PLANO GRATUITO: até 2.000 regras estáticas.
+# ============================================================
+
+# /index.html vira / (evita conteúdo duplicado: mesma página em 2 endereços)
+/index.html  /  301
+
+# ---------------------------------------------------------------
+# SOBRE A RAIZ (/) RETORNANDO 404:
+# Este arquivo NÃO controla se a raiz abre ou não — redirecionar
+# não resolve 404. Se a raiz continuar dando 404 depois do deploy,
+# conferir no painel da Cloudflare (Workers & Pages →
+# adestrador-brasil → Deployments → deployment → arquivos) se o
+# index.html está na RAIZ da publicação. Se ele estiver dentro de
+# uma pasta, a raiz não abre.
+#
+# SOBRE A MUDANÇA PARA O DOMÍNIO PRÓPRIO (adestradorbrasil.com.br):
+# redirecionar o endereço pages.dev inteiro para o domínio próprio
+# NÃO cabe neste arquivo (regras de domínio não são aceitas aqui).
+# Isso se faz no painel em Bulk Redirects (Rules → Redirect Rules)
+# ou com uma Pages Function. Não inventar regra aqui.
+#
+# SOBRE ENDEREÇOS COM ? (ex.: /?fbclid=...): este arquivo só casa
+# com o caminho, sem a parte depois do ?. Se o endereço com ?
+# continuar dando 404 depois do deploy, avisar — é outro problema.
+# ---------------------------------------------------------------

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- sitemap.xml — Adestrador Brasil (Cloudflare Pages)
+     ============================================================
+     ONDE COLAR: na pasta do deploy, junto com index.html, robots.txt,
+     _headers e og-image.jpg.
+     O QUE FAZ: lista para o Google as páginas do site. Depois de
+     subir, enviar este mapa no Google Search Console.
+     IMPORTANTE: o site hoje é UMA página só (index.html). Por isso o
+     mapa tem só a home. Os profissionais aparecem como seções dentro
+     da página (links com #), e endereço com # NÃO entra em sitemap —
+     o Google ignora. Quando cada profissional/cidade ganhar página
+     própria (ex.: /curitiba, /sorocaba), acrescentar uma linha <url>
+     para cada página nova — o modelo está comentado no fim do arquivo.
+     ============================================================ -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://adestrador-brasil.pages.dev/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- MODELO para páginas futuras (uma por profissional/cidade).
+       Descomentar e preencher quando a página existir de verdade:
+  <url>
+    <loc>https://adestrador-brasil.pages.dev/curitiba</loc>
+    <lastmod>2026-12-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  -->
+
+  <!-- QUANDO O DOMÍNIO PRÓPRIO ESTIVER NO AR (adestradorbrasil.com.br):
+       trocar adestrador-brasil.pages.dev por adestradorbrasil.com.br
+       em todas as linhas <loc>. -->
+</urlset>
