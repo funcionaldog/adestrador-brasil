@@ -107,7 +107,7 @@
   @media (prefers-color-scheme: dark){ .featured{background:#241a12} }
   .featured .photo-box{display:grid;gap:12px}
   .featured .photo-box .photo{border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.25)}
-  .featured .photo-box .photo img{width:100%;aspect-ratio:3/3.4;object-fit:cover;object-position:top center}
+  .featured .photo-box .photo img{width:100%;aspect-ratio:3/3.4;object-fit:contain;object-position:center}
   .featured .photo-box .logo-strip{background:#fdf8f0;border-radius:16px;padding:12px 18px;display:flex;align-items:center;gap:14px}
   .featured .photo-box .logo-strip img{height:58px;width:auto}
   .featured .photo-box .logo-strip span{color:#2e0000;font-weight:800;font-size:.92rem;line-height:1.3}
@@ -398,6 +398,97 @@
             "address": { "@type": "PostalAddress", "addressLocality": "Sorocaba", "addressRegion": "SP", "addressCountry": "BR" },
             "sameAs": ["https://www.instagram.com/eve.athayde"]
           }
+        },
+        {
+          "@type": "ListItem",
+          "position": 7,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Cãoceito — Sabrina",
+            "description": "Adestramento em domicílio em Belo Horizonte/MG desde 2016, com avaliação gratuita.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+5531993255598",
+            "address": { "@type": "PostalAddress", "addressLocality": "Belo Horizonte", "addressRegion": "MG", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/caoceito"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 8,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Matheus Zago — Columbia Adestramento",
+            "description": "Adestrador em Uberaba/MG, com atendimento em domicílio e consultoria online para todo o Brasil. Filhotes, adolescentes difíceis, cães ansiosos e agressivos — mais de 500 famílias transformadas.",
+            "url": "https://matheuszagoadestrador.lovable.app",
+            "telephone": "+5534991947986",
+            "address": { "@type": "PostalAddress", "addressLocality": "Uberaba", "addressRegion": "MG", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/matheuszagopets"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 9,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Canil HR — Hugo Ribeiro",
+            "description": "Formação de cães de detecção (faro), guarda e proteção e cursos para profissionais, em Goiânia/GO. Mais de 1.000 cães de detecção formados.",
+            "url": "https://canilhr.com.br/",
+            "telephone": "+5562985585858",
+            "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/canilhr"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 10,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Tia Alê — Pet Equilibrado",
+            "description": "Passeadora de cães e pet sitter em Goiânia/GO há 6 anos. Psicóloga por formação, com cuidado personalizado para cães e gatos.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+5562984080670",
+            "address": { "@type": "PostalAddress", "addressLocality": "Goiânia", "addressRegion": "GO", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/petequilibrado"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 11,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Ana Pugliesi",
+            "description": "Pet sitter em Campinas/SP desde 2004. Psicóloga desde 1994, com consultoria para famílias multi-espécie.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+5519981743323",
+            "address": { "@type": "PostalAddress", "addressLocality": "Campinas", "addressRegion": "SP", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/anapugliesi_petsitter"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 12,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Dora's Pet Creche e Hotel",
+            "description": "Centro de convivência e comportamento canino em São Luís/MA — day care educativo e hospedagem, com unidades no Cohama e no Renascença.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+5598992096061",
+            "address": { "@type": "PostalAddress", "addressLocality": "São Luís", "addressRegion": "MA", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/doraspetcreche"]
+          }
+        },
+        {
+          "@type": "ListItem",
+          "position": 13,
+          "item": {
+            "@type": "ProfessionalService",
+            "name": "Larissa Romão — Meu Pet Feliz",
+            "description": "Bióloga, especialista em comportamento animal, adestradora — banho e tosa low stress e fear free em Uberlândia/MG.",
+            "url": "https://adestrador-brasil.pages.dev/",
+            "telephone": "+553496602020",
+            "address": { "@type": "PostalAddress", "addressLocality": "Uberlândia", "addressRegion": "MG", "addressCountry": "BR" },
+            "sameAs": ["https://www.instagram.com/larimeupetfeliz"]
+          }
         }
       ]
     }
@@ -479,34 +570,35 @@
     </div>
   </div>
 
-  <!-- FEATURED: BRASÍLIA -->
+  <!-- FEATURED: destaque do topo — muda por localidade (padrão: Brasília / Vilmar José) -->
   <section id="brasilia" style="padding-top:8px">
     <div class="wrap">
-      <div class="featured">
+      <div class="featured" id="featuredBox">
         <div class="photo-box">
           <div class="photo">
-            <img  src="imagens/img-03.webp" decoding="async" loading="lazy" alt="Vilmar José, adestrador de Brasília, de blazer azul segurando um cão Yorkshire no colo" />
+            <img id="featPhoto" src="imagens/img-03.webp" decoding="async" loading="lazy" alt="Vilmar José, adestrador de Brasília, de blazer azul segurando um cão Yorkshire no colo" />
           </div>
-          <div class="logo-strip">
+          <div class="logo-strip" id="featLogoStrip">
             <img  src="imagens/img-04.webp" decoding="async" loading="lazy" alt="Logomarca refinada da Funcionaldog — cabeça de bulldog campeiro com o nome da empresa e o símbolo ®" />
             <span>Funcionaldog<br />Brasília · DF</span>
           </div>
         </div>
         <div>
-          <span class="city-tag">Brasília · DF — a capital do Brasil, primeira da lista</span>
-          <h2>Vilmar José — Funcionaldog</h2>
-          <p class="quote">“Prazer, eu sou Vilmar José, adestrador e aprendiz a vida inteira.”</p>
-          <p class="bio">Adestrador profissional desde 1990 e fundador da Funcionaldog, criada em 2007. Especialista em cães de ambientes internos — apartamentos e casas —, em obediência, comportamento e educação de filhotes. “Trinta e cinco anos não são um curso online de trinta e cinco dias.”</p>
-          <div class="nums">
+          <span class="city-tag" id="featTag">Brasília · DF — a capital do Brasil, primeira da lista</span>
+          <h2 id="featName">Vilmar José — Funcionaldog</h2>
+          <p class="quote" id="featQuote">“Prazer, eu sou Vilmar José, adestrador e aprendiz a vida inteira.”</p>
+          <p class="bio" id="featBio">Adestrador profissional desde 1990 e fundador da Funcionaldog, criada em 2007. Especialista em cães de ambientes internos — apartamentos e casas —, em obediência, comportamento e educação de filhotes. “Trinta e cinco anos não são um curso online de trinta e cinco dias.”</p>
+          <div class="nums" id="featNums">
             <div><strong>+35 anos</strong><span>de profissão</span></div>
             <div><strong>+2.000 casos</strong><span>em ambientes internos</span></div>
             <div><strong>Desde 2007</strong><span>à frente da Funcionaldog</span></div>
           </div>
-          <div class="chips">
+          <div class="chips" id="featChips">
             <span>Obediência</span><span>Comportamento</span><span>Educação de filhotes</span>
             <span>Ansiedade por separação</span><span>Reatividade</span><span>Xixi e cocô no lugar certo</span>
           </div>
-          <div class="actions">
+          <div class="actions" id="featActions">
+            <a class="btn btn-amber" href="https://funcionaldog.funcionaldogdf.workers.dev" target="_blank" rel="noopener">Visitar o site da Funcionaldog</a>
             <a class="btn btn-amber" href="https://www.instagram.com/funcional_dog" target="_blank" rel="noopener">Ver o perfil @funcional_dog</a>
             <a class="btn btn-ghostlight" href="#guia">Ver no diretório abaixo</a>
           </div>
@@ -515,7 +607,7 @@
     </div>
   </section>
 
-  <!-- ALSO IN BRASÍLIA: CÃOFORTO -->
+  <!-- ALSO IN BRASÍLIA: CÃOFORTO — seção condicional: só aparece em Brasília/DF ou no padrão (sem localização/filtro); escondida por JavaScript quando o destaque muda para outro estado -->
   <section id="caoforto" style="padding-top:0">
     <div class="wrap">
       <div class="caoforto">
@@ -561,7 +653,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Diretório por estados e capitais — encontre o profissional que você precisa</h2>
-        <p>O diretório é organizado por <strong>estados e capitais</strong> — e, como manda a capital do país, a lista começa por <strong>Brasília</strong>: o primeiro nome é o Vilmar José (Funcionaldog) e, também em Brasília, a <strong>Cãoforto — veterinária comportamental, creche e hotel</strong> no Park Way / Arniqueiras. Também já estão no diretório: <strong>Kelen Sbolli</strong>, em Curitiba (PR), <strong>Erika Heidenreich</strong>, em Barbacena (MG), e <strong>Uoston Silva</strong>, o Professor Dog, em Salvador (BA). Depois vêm as outras capitais, em ordem de estado. E não é só adestramento: dá para procurar por tipo de serviço — <strong>adestradores, passeadores, creches, hospedagem, creche e hotel, veterinária comportamental, pet sitter, banho e tosa</strong> e outros profissionais que cuidam de cães. Capital sem profissional aparece como “vaga aberta”, esperando quem trabalha com cães na cidade.</p>
+        <p>O diretório é organizado por <strong>estados e capitais</strong> — e, como manda a capital do país, a lista começa por <strong>Brasília</strong>: o primeiro nome é o Vilmar José (Funcionaldog) e, também em Brasília, a <strong>Cãoforto — veterinária comportamental, creche e hotel</strong> no Park Way / Arniqueiras. Também já estão no diretório: <strong>Kelen Sbolli</strong>, em Curitiba (PR), <strong>Erika Heidenreich</strong>, em Barbacena (MG), <strong>Uoston Silva</strong>, o Professor Dog, em Salvador (BA), <strong>Cãoceito — Sabrina</strong>, em Belo Horizonte (MG), <strong>Matheus Zago — Columbia Adestramento</strong>, em Uberaba (MG), <strong>Canil HR — Hugo Ribeiro</strong> e <strong>Tia Alê — Pet Equilibrado</strong>, em Goiânia (GO), <strong>Ana Pugliesi</strong>, em Campinas (SP), <strong>Dora's Pet Creche e Hotel</strong>, em São Luís (MA), e <strong>Larissa Romão — Meu Pet Feliz</strong>, em Uberlândia (MG). Depois vêm as outras capitais, em ordem de estado. E não é só adestramento: dá para procurar por tipo de serviço — <strong>adestradores, passeadores, creches, hospedagem, creche e hotel, veterinária comportamental, pet sitter, banho e tosa</strong> e outros profissionais que cuidam de cães. Capital sem profissional aparece como “vaga aberta”, esperando quem trabalha com cães na cidade.</p>
       </div>
       <div class="cat-row" id="catRow" role="group" aria-label="Tipos de profissionais"></div>
       <div class="dir-tools">
@@ -635,7 +727,7 @@
         </details>
         <details>
           <summary>Por que Brasília aparece primeiro no diretório?</summary>
-          <p>Porque a lista do diretório é organizada por estados e capitais — e começa por Brasília, a capital do país, que foi a primeira capital a ter um profissional cadastrado. Outras cidades já entraram, como Curitiba, com a Kelen Sbolli, Barbacena, com a Erika Heidenreich, Salvador, com o Uoston Silva, e Sorocaba, com a Evelyse Athayde — e as vagas das demais capitais estão sendo abertas agora.</p>
+          <p>Porque a lista do diretório é organizada por estados e capitais — e começa por Brasília, a capital do país, que foi a primeira capital a ter um profissional cadastrado. Outras cidades já entraram, como Curitiba, com a Kelen Sbolli, Barbacena, com a Erika Heidenreich, Salvador, com o Uoston Silva, Sorocaba, com a Evelyse Athayde, Belo Horizonte, com a Cãoceito — Sabrina, Uberaba, com o Matheus Zago, Goiânia, com o Canil HR e a Tia Alê — Pet Equilibrado, Campinas, com a Ana Pugliesi, São Luís, com a Dora's Pet Creche e Hotel, e Uberlândia, com a Larissa Romão — Meu Pet Feliz — e as vagas das demais capitais estão sendo abertas agora.</p>
         </details>
         <details>
           <summary>Posso ter mais de uma cidade?</summary>
@@ -720,6 +812,52 @@
       photo:"imagens/img-15.webp",
       photoAlt:"Evelyse Athayde ajoelhada na grama recebendo a pata da sua border collie Joy",
       link:"https://www.instagram.com/eve.athayde", linkText:"@eve.athayde no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Cãoceito — Sabrina", city:"Belo Horizonte", uf:"MG",
+      location:"Belo Horizonte · MG",
+      desc:"Adestramento em domicílio em Belo Horizonte/MG desde 2016, com avaliação gratuita. Passeio sem puxar, cão calmo sozinho e sem latir para todo mundo.",
+      specs:["Adestramento em domicílio","Avaliação gratuita","Passeio sem puxar","Desde 2016"],
+      photo:"imagens/img-18.webp", photoAlt:"Logomarca da Cãoceito — Adestramento e Bem Estar Animal, em Belo Horizonte",
+      link:"https://wa.me/5531993255598", linkText:"WhatsApp (31) 99325-5598",
+      link2:"https://www.instagram.com/caoceito", link2Text:"@caoceito no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Matheus Zago — Columbia Adestramento", city:"Uberaba", uf:"MG",
+      location:"Uberaba · MG",
+      desc:"Adestrador em Uberaba, com atendimento em domicílio e consultoria online para todo o Brasil. Filhotes, adolescentes difíceis, cães ansiosos e agressivos — mais de 500 famílias transformadas. Site: matheuszagoadestrador.lovable.app.",
+      specs:["Atendimento em domicílio","Filhotes e adolescentes difíceis","Cães ansiosos e agressivos","Consultoria online","+500 famílias transformadas"],
+      photo:"imagens/img-17.webp", photoAlt:"Matheus Zago com um dachshund de guia rosa, em Uberaba",
+      link:"https://wa.me/5534991947986", linkText:"WhatsApp (34) 99194-7986",
+      link2:"https://www.instagram.com/matheuszagopets", link2Text:"@matheuszagopets no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Canil HR — Hugo Ribeiro", city:"Goiânia", uf:"GO",
+      location:"Goiânia · GO",
+      desc:"Canil de formação de cães de detecção (faro), guarda e proteção, com cursos para profissionais, em Goiânia/GO. Mais de 1.000 cães de detecção formados, atuando em polícias do Brasil e do mundo. Site: canilhr.com.br.",
+      specs:["Faro","Guarda e proteção","Cursos para profissionais","Cães de detecção","+1.000 K9's formados"],
+      photo:"imagens/img-16.webp", photoAlt:"Hugo Ribeiro, do Canil HR, de corpo inteiro segurando o tug, em Goiânia",
+      link:"https://wa.me/5562985585858", linkText:"WhatsApp (62) 98558-5858",
+      link2:"https://www.instagram.com/canilhr", link2Text:"@canilhr no Instagram" },
+    { status:"live", cat:"Passeador", name:"Tia Alê — Pet Equilibrado", city:"Goiânia", uf:"GO",
+      location:"Goiânia · GO",
+      desc:"Alessandra Lemos, a Tia Alê, passeadora de cães e pet sitter em Goiânia/GO há 6 anos. Psicóloga por formação, com cuidado personalizado para cães e gatos.",
+      specs:["Passeio de cães","Pet sitter","Cuidado personalizado","Há 6 anos","Psicóloga por formação"],
+      link:"https://wa.me/5562984080670", linkText:"WhatsApp (62) 98408-0670",
+      link2:"https://www.instagram.com/petequilibrado", link2Text:"@petequilibrado no Instagram" },
+    { status:"live", cat:"Pet sitter", name:"Ana Pugliesi", city:"Campinas", uf:"SP",
+      location:"Campinas · SP",
+      desc:"Pet sitter em Campinas/SP desde 2004. Psicóloga desde 1994, com consultoria para famílias multi-espécie e cuidado de cães e gatos.",
+      specs:["Pet sitter desde 2004","Catsitter","Passeios","Psicóloga","Famílias multi-espécie"],
+      link:"https://wa.me/5519981743323", linkText:"WhatsApp (19) 98174-3323",
+      link2:"https://www.instagram.com/anapugliesi_petsitter", link2Text:"@anapugliesi_petsitter no Instagram" },
+    { status:"live", cat:"Creche e Hotel", name:"Dora's Pet Creche e Hotel", city:"São Luís", uf:"MA",
+      location:"Cohama e Renascença · São Luís · MA",
+      desc:"Centro de convivência e comportamento canino em São Luís/MA — day care educativo e hospedagem, com unidades no Cohama e no Renascença. Unidade Renascença: (98) 99135-8866.",
+      specs:["Day care educativo","Hospedagem","Centro de convivência","Cohama e Renascença"],
+      hours:"Atendimento: seg. a sex. 7h–19h",
+      link:"https://wa.me/5598992096061", linkText:"WhatsApp Cohama (98) 99209-6061",
+      link2:"https://www.instagram.com/doraspetcreche", link2Text:"@doraspetcreche no Instagram" },
+    { status:"live", cat:"Adestrador", name:"Larissa Romão — Meu Pet Feliz", city:"Uberlândia", uf:"MG",
+      location:"Uberlândia · MG",
+      desc:"Bióloga, especialista em comportamento animal, adestradora — e banho e tosa low stress e fear free, com o cuidado que respeita cada cão e cada gato.",
+      specs:["Comportamento animal","Adestramento","Banho e tosa low stress","Fear free","Bióloga"],
+      link:"https://wa.me/553496602020", linkText:"WhatsApp (34) 96602-020",
+      link2:"https://www.instagram.com/larimeupetfeliz", link2Text:"@larimeupetfeliz no Instagram" },
     { status:"open", cat:"Adestrador", city:"Rio Branco", uf:"AC", specs:[] },
     { status:"open", cat:"Adestrador", city:"Maceió", uf:"AL", specs:[] },
     { status:"open", cat:"Adestrador", city:"Macapá", uf:"AP", specs:[] },
@@ -727,7 +865,6 @@
     { status:"open", cat:"Creche", city:"Salvador", uf:"BA", specs:[] },
     { status:"open", cat:"Pet sitter", city:"Fortaleza", uf:"CE", specs:[] },
     { status:"open", cat:"Adestrador", city:"Vitória", uf:"ES", specs:[] },
-    { status:"open", cat:"Adestrador", city:"Goiânia", uf:"GO", specs:[] },
     { status:"open", cat:"Adestrador", city:"São Luís", uf:"MA", specs:[] },
     { status:"open", cat:"Adestrador", city:"Cuiabá", uf:"MT", specs:[] },
     { status:"open", cat:"Adestrador", city:"Campo Grande", uf:"MS", specs:[] },
@@ -767,6 +904,8 @@
     "Cuiabá|MT": [-15.6014,-56.0979],
     "Campo Grande|MS": [-20.4697,-54.6201],
     "Belo Horizonte|MG": [-19.9167,-43.9345],
+    "Uberaba|MG": [-19.76064,-47.95516],
+    "Uberlândia|MG": [-18.9186,-48.2772],
     "Belém|PA": [-1.4558,-48.4902],
     "João Pessoa|PB": [-7.1195,-34.8450],
     "Recife|PE": [-8.0476,-34.8770],
@@ -778,6 +917,7 @@
     "Boa Vista|RR": [2.8235,-60.6758],
     "Florianópolis|SC": [-27.5954,-48.5480],
     "São Paulo|SP": [-23.5505,-46.6333],
+    "Campinas|SP": [-22.93356,-47.05574],
     "Sorocaba|SP": [-23.5015,-47.4526],
     "Aracaju|SE": [-10.9472,-37.0731],
     "Palmas|TO": [-10.1844,-48.3336]
@@ -793,6 +933,123 @@
     var c=COORDS[e.city+"|"+e.uf];
     if(!c) return null;
     return distKm(userLoc.lat,userLoc.lon,c[0],c[1]);
+  }
+
+  /* ---------- destaque do topo: muda por localidade ----------
+     Padrão (sem localização e sem filtro): Vilmar José, Brasília.
+     Em Brasília/DF: Vilmar. Em outro estado/cidade com profissional
+     ativo local: esse profissional. Sem profissional ativo local:
+     o profissional ativo mais próximo por distância — nunca um
+     profissional de Brasília fora de Brasília. O topo nunca fica
+     vazio: sem nenhum profissional ativo fora do DF, volta ao Vilmar. */
+  var featuredBox=document.getElementById("featuredBox");
+  var featuredDefaultHTML=featuredBox ? featuredBox.innerHTML : "";
+  function liveEntries(){ return ENTRIES.filter(function(e){ return e.status==="live"; }); }
+  function coordsForCity(city, uf){
+    var c=COORDS[city+"|"+uf];
+    return c ? {lat:c[0], lon:c[1]} : null;
+  }
+  function nearestLiveOutsideBrasilia(origin){
+    var best=null, bd=null;
+    liveEntries().forEach(function(e){
+      if(e.uf==="DF") return; /* fora de Brasília, nenhum profissional de Brasília é destaque */
+      var c=coordsForCity(e.city, e.uf);
+      if(!c) return;
+      var d=distKm(origin.lat, origin.lon, c.lat, c.lon);
+      if(bd===null || d<bd){ bd=d; best=e; }
+    });
+    return best;
+  }
+  function pickFeatured(){
+    var uf=dirState.value || "";
+    var cityText=norm(dirSearch.value).trim();
+    var origin=userLoc;
+    var originCity=null, originUf=uf;
+    if(!origin && cityText){
+      Object.keys(COORDS).forEach(function(k){
+        var parts=k.split("|");
+        if(norm(parts[0])===cityText){ origin={lat:COORDS[k][0], lon:COORDS[k][1]}; originCity=parts[0]; originUf=parts[1]; }
+      });
+    }
+    if(!origin && uf){
+      var cap=null;
+      ENTRIES.forEach(function(e){ if(e.uf===uf && !cap) cap=e; });
+      if(cap){ origin=coordsForCity(cap.city, cap.uf); originCity=cap.city; }
+    }
+    if(!origin && !uf && !cityText) return null; /* padrão: Vilmar */
+    if(uf==="DF" || originUf==="DF" || cityText==="brasilia" || originCity==="Brasília") return null;
+    if(origin){
+      var dBrasilia=distKm(origin.lat, origin.lon, COORDS["Brasília|DF"][0], COORDS["Brasília|DF"][1]);
+      if(dBrasilia<=50) return null; /* na região de Brasília: Vilmar */
+    }
+    if(originCity){
+      var sameCity=null;
+      liveEntries().forEach(function(e){ if(e.city===originCity && e.uf===originUf && !sameCity) sameCity=e; });
+      if(sameCity) return sameCity;
+    }
+    if(uf){
+      var sameUf=null;
+      liveEntries().forEach(function(e){ if(e.uf===uf && !sameUf) sameUf=e; });
+      if(sameUf) return sameUf;
+    }
+    if(origin){
+      var near=nearestLiveOutsideBrasilia(origin);
+      if(near) return near;
+    }
+    var firstOutside=null;
+    liveEntries().forEach(function(e){ if(e.uf!=="DF" && !firstOutside) firstOutside=e; });
+    return firstOutside;
+  }
+  function updateFeatured(){
+    if(!featuredBox) return;
+    var e=pickFeatured();
+    /* A seção da Cãoforto segue a mesma regra de localidade: só aparece
+       quando o destaque é o Vilmar (Brasília ou padrão). Quando o
+       destaque muda para um profissional de outro estado, ela some —
+       o cartão da Cãoforto no diretório continua existindo. */
+    var caofortoEl=document.getElementById("caoforto");
+    if(caofortoEl) caofortoEl.style.display = e ? "none" : "";
+    if(!e){ featuredBox.innerHTML=featuredDefaultHTML; return; }
+    var photoBox=featuredBox.querySelector(".photo-box .photo");
+    var photo=featuredBox.querySelector("#featPhoto");
+    var logoStrip=featuredBox.querySelector("#featLogoStrip");
+    var tag=featuredBox.querySelector("#featTag");
+    var nameEl=featuredBox.querySelector("#featName");
+    var quote=featuredBox.querySelector("#featQuote");
+    var bio=featuredBox.querySelector("#featBio");
+    var nums=featuredBox.querySelector("#featNums");
+    var chips=featuredBox.querySelector("#featChips");
+    var actions=featuredBox.querySelector("#featActions");
+    if(photoBox && photo){
+      if(e.photo){ photoBox.style.display=""; photo.src=e.photo; photo.alt=e.photoAlt||("Foto de "+e.name); photo.style.objectPosition=e.photoPos||""; }
+      else { photoBox.style.display="none"; }
+    }
+    if(logoStrip) logoStrip.style.display="none"; /* só o Vilmar tem logomarca cadastrada */
+    if(tag) tag.textContent=e.city+" · "+e.uf+" — profissional da sua região";
+    if(nameEl) nameEl.textContent=e.name;
+    if(quote) quote.style.display="none"; /* só o Vilmar tem frase de apresentação */
+    if(bio) bio.textContent=e.desc;
+    if(nums) nums.style.display="none"; /* números só do Vilmar */
+    if(chips){
+      chips.innerHTML="";
+      (e.specs||[]).forEach(function(s){ var sp=document.createElement("span"); sp.textContent=s; chips.appendChild(sp); });
+    }
+    if(actions){
+      actions.innerHTML="";
+      var a=document.createElement("a");
+      a.className="btn btn-amber"; a.target="_blank"; a.rel="noopener";
+      a.href=e.link; a.textContent=e.linkText||"Ver perfil";
+      actions.appendChild(a);
+      if(e.link2){
+        var a2=document.createElement("a");
+        a2.className="btn btn-ghostlight"; a2.target="_blank"; a2.rel="noopener";
+        a2.href=e.link2; a2.textContent=e.link2Text||"Instagram";
+        actions.appendChild(a2);
+      }
+      var a3=document.createElement("a");
+      a3.className="btn btn-ghostlight"; a3.href="#guia"; a3.textContent="Ver no diretório abaixo";
+      actions.appendChild(a3);
+    }
   }
 
   function fillStates(sel, withEmpty){
@@ -921,6 +1178,7 @@
       grid.appendChild(card);
     });
     emptyNote.style.display = shown===0 ? "block" : "none";
+    updateFeatured();
   }
   [dirSearch].forEach(function(el){ el.addEventListener("input", render); });
   [dirState, dirStatus].forEach(function(el){ el.addEventListener("change", render); });
