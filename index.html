@@ -938,7 +938,7 @@
   /* ---------- destaque do topo: muda por localidade ----------
      Padrão (sem localização e sem filtro): Vilmar José, Brasília.
      Em Brasília/DF: Vilmar. Em outro estado/cidade com profissional
-     ativo local: esse profissional. Sem profissional ativo local:
+     ativo local: esse profissional — primeiro a mesma cidade da localização, depois o profissional ativo mais próximo por distância. Só quando não há localização nem cidade é que vale "mesmo estado primeiro". Sem profissional ativo local:
      o profissional ativo mais próximo por distância — nunca um
      profissional de Brasília fora de Brasília. O topo nunca fica
      vazio: sem nenhum profissional ativo fora do DF, volta ao Vilmar. */
@@ -964,7 +964,7 @@
     var uf=dirState.value || "";
     var cityText=norm(dirSearch.value).trim();
     var origin=userLoc;
-    var originCity=null, originUf=uf;
+    var originCity=null, originUf=uf; if(origin){var bestKey=null,bestD=null;Object.keys(COORDS).forEach(function(k){var d=distKm(origin.lat,origin.lon,COORDS[k][0],COORDS[k][1]);if(bestD===null||d<bestD){bestD=d;bestKey=k;}});if(bestKey&&bestD!==null&&bestD<=50){var bp=bestKey.split("|");originCity=bp[0];originUf=bp[1];}}
     if(!origin && cityText){
       Object.keys(COORDS).forEach(function(k){
         var parts=k.split("|");
@@ -989,7 +989,7 @@
     }
     if(uf){
       var sameUf=null;
-      liveEntries().forEach(function(e){ if(e.uf===uf && !sameUf) sameUf=e; });
+      liveEntries().forEach(function(e){ if(e.uf===uf && !origin && !sameUf) sameUf=e; });
       if(sameUf) return sameUf;
     }
     if(origin){
