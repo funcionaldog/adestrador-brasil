@@ -653,7 +653,7 @@
     <div class="wrap">
       <div class="sec-head">
         <h2>Diretório por estados e capitais — encontre o profissional que você precisa</h2>
-        <p>O diretório é organizado por <strong>estados e capitais</strong> — e, como manda a capital do país, a lista começa por <strong>Brasília</strong>: o primeiro nome é o Vilmar José (Funcionaldog) e, também em Brasília, a <strong>Cãoforto — veterinária comportamental, creche e hotel</strong> no Park Way / Arniqueiras. Também já estão no diretório: <strong>Kelen Sbolli</strong>, em Curitiba (PR), <strong>Erika Heidenreich</strong>, em Barbacena (MG), <strong>Uoston Silva</strong>, o Professor Dog, em Salvador (BA), <strong>Cãoceito — Sabrina</strong>, em Belo Horizonte (MG), <strong>Matheus Zago — Columbia Adestramento</strong>, em Uberaba (MG), <strong>Canil HR — Hugo Ribeiro</strong> e <strong>Tia Alê — Pet Equilibrado</strong>, em Goiânia (GO), <strong>Ana Pugliesi</strong>, em Campinas (SP), <strong>Dora's Pet Creche e Hotel</strong>, em São Luís (MA), e <strong>Larissa Romão — Meu Pet Feliz</strong>, em Uberlândia (MG). Depois vêm as outras capitais, em ordem de estado. E não é só adestramento: dá para procurar por tipo de serviço — <strong>adestradores, passeadores, creches, hospedagem, creche e hotel, veterinária comportamental, pet sitter, banho e tosa</strong> e outros profissionais que cuidam de cães. Capital sem profissional aparece como “vaga aberta”, esperando quem trabalha com cães na cidade.</p>
+        <p id="dirIntro">O diretório é organizado por <strong>estados e capitais</strong> — e, como manda a capital do país, a lista começa por <strong>Brasília</strong>: o primeiro nome é o Vilmar José (Funcionaldog) e, também em Brasília, a <strong>Cãoforto — veterinária comportamental, creche e hotel</strong> no Park Way / Arniqueiras. Também já estão no diretório: <strong>Kelen Sbolli</strong>, em Curitiba (PR), <strong>Erika Heidenreich</strong>, em Barbacena (MG), <strong>Uoston Silva</strong>, o Professor Dog, em Salvador (BA), <strong>Cãoceito — Sabrina</strong>, em Belo Horizonte (MG), <strong>Matheus Zago — Columbia Adestramento</strong>, em Uberaba (MG), <strong>Canil HR — Hugo Ribeiro</strong> e <strong>Tia Alê — Pet Equilibrado</strong>, em Goiânia (GO), <strong>Ana Pugliesi</strong>, em Campinas (SP), <strong>Dora's Pet Creche e Hotel</strong>, em São Luís (MA), e <strong>Larissa Romão — Meu Pet Feliz</strong>, em Uberlândia (MG). Depois vêm as outras capitais, em ordem de estado. E não é só adestramento: dá para procurar por tipo de serviço — <strong>adestradores, passeadores, creches, hospedagem, creche e hotel, veterinária comportamental, pet sitter, banho e tosa</strong> e outros profissionais que cuidam de cães. Capital sem profissional aparece como “vaga aberta”, esperando quem trabalha com cães na cidade.</p>
       </div>
       <div class="cat-row" id="catRow" role="group" aria-label="Tipos de profissionais"></div>
       <div class="dir-tools">
@@ -727,7 +727,7 @@
         </details>
         <details>
           <summary>Por que Brasília aparece primeiro no diretório?</summary>
-          <p>Porque a lista do diretório é organizada por estados e capitais — e começa por Brasília, a capital do país, que foi a primeira capital a ter um profissional cadastrado. Outras cidades já entraram, como Curitiba, com a Kelen Sbolli, Barbacena, com a Erika Heidenreich, Salvador, com o Uoston Silva, Sorocaba, com a Evelyse Athayde, Belo Horizonte, com a Cãoceito — Sabrina, Uberaba, com o Matheus Zago, Goiânia, com o Canil HR e a Tia Alê — Pet Equilibrado, Campinas, com a Ana Pugliesi, São Luís, com a Dora's Pet Creche e Hotel, e Uberlândia, com a Larissa Romão — Meu Pet Feliz — e as vagas das demais capitais estão sendo abertas agora.</p>
+          <p>Porque a lista do diretório é organizada por estados e capitais — e começa por Brasília, a capital do país, que foi a primeira capital a ter um profissional cadastrado. Outras cidades já entraram, como Curitiba, com a Kelen Sbolli, Barbacena, com a Erika Heidenreich, Salvador, com o Uoston Silva, Sorocaba, com a Evelyse Athayde, Belo Horizonte, com a Cãoceito — Sabrina, Uberaba, com o Matheus Zago, Goiânia, com o Canil HR e a Tia Alê — Pet Equilibrado, Campinas, com a Ana Pugliesi, São Luís, com a Dora's Pet Creche e Hotel, e Uberlândia, com a Larissa Romão — Meu Pet Feliz — e as vagas das demais capitais estão sendo abertas agora. Quando você usa o "Perto de mim" ou escolhe a sua cidade, a lista passa a mostrar primeiro quem está na sua cidade e no seu estado — Brasília continua sendo o começo só para quem ainda não escolheu uma localização.</p>
         </details>
         <details>
           <summary>Posso ter mais de uma cidade?</summary>
@@ -1052,6 +1052,58 @@
     }
   }
 
+      var dirIntro=document.getElementById("dirIntro");
+  var dirIntroDefaultHTML=dirIntro ? dirIntro.innerHTML : "";
+  function introListText(ordered){
+    return ordered.map(function(e){ return "<strong>"+e.name+"</strong>, em "+e.city+" ("+e.uf+")"; }).join(", ");
+  }
+  function updateIntro(){
+    if(!dirIntro) return;
+    var uf=dirState.value || "";
+    var cityText=norm(dirSearch.value).trim();
+    var originCity=null, originUf=uf;
+    if(userLoc){
+      var bestKey=null, bestD=null;
+      Object.keys(COORDS).forEach(function(k){
+        var d=distKm(userLoc.lat, userLoc.lon, COORDS[k][0], COORDS[k][1]);
+        if(bestD===null || d<bestD){ bestD=d; bestKey=k; }
+      });
+      if(bestKey && bestD!==null && bestD<=50){ var bp=bestKey.split("|"); originCity=bp[0]; originUf=bp[1]; }
+    }
+    if(!userLoc && cityText){
+      Object.keys(COORDS).forEach(function(k){
+        var parts=k.split("|");
+        if(norm(parts[0])===cityText){ originCity=parts[0]; originUf=parts[1]; }
+      });
+    }
+    var live=liveEntries();
+    if(!live.length){ dirIntro.innerHTML=dirIntroDefaultHTML; return; }
+    var ordered=null, lead="";
+    var tail=" E não é só adestramento: dá para procurar por tipo de serviço — <strong>adestradores, passeadores, creches, hospedagem, creche e hotel, veterinária comportamental, pet sitter, banho e tosa</strong> e outros profissionais que cuidam de cães. Cidade sem profissional aparece como “vaga aberta”, esperando quem trabalha com cães na cidade.";
+    if(userLoc){
+      ordered=live.slice().sort(function(a,b){
+        var da=entryDist(a), db=entryDist(b);
+        if(da===null && db===null) return 0;
+        if(da===null) return 1;
+        if(db===null) return -1;
+        return da-db;
+      });
+      lead = originCity
+        ? "Você está em <strong>"+originCity+" ("+originUf+")</strong> — o diretório mostra primeiro quem atende aí: o primeiro nome é "
+        : "Perto de você, o diretório mostra primeiro quem está mais perto: o primeiro nome é ";
+      lead += introListText([ordered[0]]) + ". Depois, por distância, vêm " + introListText(ordered.slice(1)) + ".";
+    } else if(originCity){
+      ordered=live.filter(function(e){ return e.city===originCity && e.uf===originUf; }).concat(live.filter(function(e){ return !(e.city===originCity && e.uf===originUf); }));
+      lead="Em <strong>"+originCity+" ("+originUf+")</strong>, o diretório começa por "+introListText([ordered[0]])+". Depois vêm "+introListText(ordered.slice(1))+".";
+    } else if(uf){
+      ordered=live.filter(function(e){ return e.uf===uf; }).concat(live.filter(function(e){ return e.uf!==uf; }));
+      lead="No estado de <strong>"+(STATE_NAMES[uf]||uf)+" ("+uf+")</strong>, o diretório começa por "+introListText([ordered[0]])+". Depois vêm "+introListText(ordered.slice(1))+".";
+    } else {
+      dirIntro.innerHTML=dirIntroDefaultHTML;
+      return;
+    }
+    dirIntro.innerHTML=lead+tail;
+  }
   function fillStates(sel, withEmpty){
     if(withEmpty){ var o=document.createElement("option"); o.value=""; o.textContent="Todos os estados"; sel.appendChild(o); }
     STATES.forEach(function(uf){ var op=document.createElement("option"); op.value=uf; op.textContent=uf; sel.appendChild(op); });
@@ -1179,6 +1231,7 @@
     });
     emptyNote.style.display = shown===0 ? "block" : "none";
     updateFeatured();
+    updateIntro();
   }
   [dirSearch].forEach(function(el){ el.addEventListener("input", render); });
   [dirState, dirStatus].forEach(function(el){ el.addEventListener("change", render); });
@@ -1194,6 +1247,7 @@
   var geoCitySel=document.getElementById("geoCitySel");
   var geoApply=document.getElementById("geoApply");
   var geoAlt=document.getElementById("geoAlt");
+  var manualGeoApplied=false;
 
   STATES.forEach(function(uf){
     var op=document.createElement("option"); op.value=uf; op.textContent=uf+" — "+STATE_NAMES[uf]; geoStateSel.appendChild(op);
@@ -1208,7 +1262,29 @@
     cities.sort();
     cities.forEach(function(c){ var op=document.createElement("option"); op.value=c; op.textContent=c; geoCitySel.appendChild(op); });
   }
-  geoStateSel.addEventListener("change", fillGeoCities);
+    function applyManualGeo(scroll){
+    var city=geoCitySel.value, uf=geoStateSel.value;
+    if(!uf || !city) return false;
+    var c=COORDS[city+"|"+uf];
+    if(!c) return false;
+    userLoc={lat:c[0], lon:c[1]};
+    manualGeoApplied=true;
+    render();
+    showGeoStatus("Mostrando primeiro quem está em "+city+" · "+uf+" e na região — profissionais e vagas da sua cidade e do seu estado vêm primeiro.");
+    if(scroll) document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+    return true;
+  }
+  geoStateSel.addEventListener("change", function(){
+    fillGeoCities();
+    if(manualGeoApplied){ userLoc=null; manualGeoApplied=false; render(); }
+  });
+  geoCitySel.addEventListener("change", function(){
+    if(!geoCitySel.value){
+      if(manualGeoApplied){ userLoc=null; manualGeoApplied=false; render(); }
+      return;
+    }
+    applyManualGeo(false);
+  });
 
   function showGeoStatus(msg){
     geoStatus.innerHTML="";
@@ -1216,7 +1292,7 @@
     var b=document.createElement("button");
     b.type="button"; b.className="geo-clear"; b.textContent="Ver a lista completa";
     b.addEventListener("click", function(){
-      userLoc=null; geoStatus.style.display="none"; geoManual.style.display="none"; render();
+      userLoc=null; manualGeoApplied=false; geoStatus.style.display="none"; geoManual.style.display="none"; render();
     });
     geoStatus.appendChild(b);
     geoStatus.style.display="flex";
@@ -1256,16 +1332,9 @@
     showGeoManual("Escolha o seu estado e a sua cidade para ver primeiro quem atende perto de você:");
   });
   geoApply.addEventListener("click", function(){
-    var city=geoCitySel.value, uf=geoStateSel.value;
-    if(!uf){ geoStateSel.focus(); return; }
-    if(!city){ geoCitySel.focus(); return; }
-    var c=COORDS[city+"|"+uf];
-    if(!c) return;
-    userLoc={lat:c[0], lon:c[1]};
-    geoManual.style.display="none";
-    render();
-    showGeoStatus("Mostrando primeiro quem está em "+city+" · "+uf+" e na região — profissionais e vagas da sua cidade e do seu estado vêm primeiro.");
-    document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+    if(!geoStateSel.value){ geoStateSel.focus(); return; }
+    if(!geoCitySel.value){ geoCitySel.focus(); return; }
+    if(applyManualGeo(true)) geoManual.style.display="none";
   });
 
   document.getElementById("heroSearch").addEventListener("submit", function(ev){
