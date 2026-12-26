@@ -951,7 +951,8 @@
       desc:"Adestrador, terapeuta e educador canino em Juiz de Fora/MG. Biólogo e mestre em Ecologia, com adestramento a domicílio baseado em reforço positivo: avaliação, plano sob medida e educação do cão com atividades simples para a convivência em casa e nos passeios.",
       specs:["Adestramento a domicílio","Reforço positivo","Biólogo","Mestre em Ecologia","Educador canino"],
       link:"https://micheldelgadoadest.wixsite.com/michel-delgado-adest", linkText:"Agendar atendimento",
-      link2:"https://www.instagram.com/biomicheldelgado", link2Text:"@biomicheldelgado no Instagram" },
+      link2:"https://www.instagram.com/biomicheldelgado", link2Text:"@biomicheldelgado no Instagram",
+      link3:"https://taplink.cc/biomicheldelgado", link3Text:"Produtos e links do Michel" },
     { status:"open", cat:"Adestrador", city:"Rio Branco", uf:"AC", specs:[] },
     { status:"open", cat:"Adestrador", city:"Maceió", uf:"AL", specs:[] },
     { status:"open", cat:"Adestrador", city:"Macapá", uf:"AP", specs:[] },
@@ -1164,9 +1165,15 @@
         a2.href=e.link2; a2.textContent=e.link2Text||"Instagram";
         actions.appendChild(a2);
       }
-      var a3=document.createElement("a");
-      a3.className="btn btn-ghostlight"; a3.href="#guia"; a3.textContent="Ver no diretório abaixo";
-      actions.appendChild(a3);
+      if(e.link3){
+        var a3=document.createElement("a");
+        a3.className="btn btn-ghostlight"; a3.target="_blank"; a3.rel="noopener";
+        a3.href=e.link3; a3.textContent=e.link3Text||"Mais links";
+        actions.appendChild(a3);
+      }
+      var aDir=document.createElement("a");
+      aDir.className="btn btn-ghostlight"; aDir.href="#guia"; aDir.textContent="Ver no diretório abaixo";
+      actions.appendChild(aDir);
     }
   }
 
@@ -1329,6 +1336,12 @@
           a2.className="btn btn-outline btn-sm"; a2.target="_blank"; a2.rel="noopener";
           a2.href=e.link2; a2.textContent=e.link2Text||"Instagram";
           card.querySelector(".foot").appendChild(a2);
+        }
+        if(e.link3){
+          var a3=document.createElement("a");
+          a3.className="btn btn-outline btn-sm"; a3.target="_blank"; a3.rel="noopener";
+          a3.href=e.link3; a3.textContent=e.link3Text||"Mais links";
+          card.querySelector(".foot").appendChild(a3);
         }
       } else {
         card.innerHTML='<div class="top"><div><h3></h3><div class="where"></div></div><span class="badge badge-open">Vaga aberta</span></div>'+
