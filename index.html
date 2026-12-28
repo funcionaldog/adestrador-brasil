@@ -1543,7 +1543,7 @@
   }
   function nearestEntry(){
     var best=null, bd=null;
-    ENTRIES.forEach(function(e){ var d=entryDist(e); if(d!==null && (bd===null || d<bd)){ bd=d; best=e; } });
+    liveEntries().forEach(function(e){ var d=entryDist(e); if(d!==null && (bd===null || d<bd)){ bd=d; best=e; } });
     return best;
   }
   var geoBtnLabel=geoBtn.innerHTML;
@@ -1557,6 +1557,7 @@
     navigator.geolocation.getCurrentPosition(function(pos){
       geoBtn.disabled=false; geoBtn.innerHTML=geoBtnLabel;
       userLoc={lat:pos.coords.latitude, lon:pos.coords.longitude};
+      dirSearch.value=""; dirState.value=""; dirCat.value=""; dirStatus.value=""; syncPills();
       geoManual.style.display="none";
       render();
       var near=nearestEntry();
@@ -1565,8 +1566,25 @@
     }, function(){
       geoBtn.disabled=false; geoBtn.innerHTML=geoBtnLabel;
       showGeoManual("Não foi possível usar a sua localização — a permissão não foi dada ou o sinal falhou. Sem problema: escolha o seu estado e a sua cidade aqui:");
-    }, {timeout:12000, maximumAge:600000});
+    }, {timeout:20000, maximumAge:0, enableHighAccuracy:false});
   });
+  /* Link direto por cidade: ?cidade=Campina%20Grande&uf=PB abre já com o
+     profissional local no topo, sem depender do GPS do aparelho. */
+  (function(){
+    try{
+      var params=new URLSearchParams(window.location.search);
+      var qc=params.get("cidade"), qu=(params.get("uf")||"").toUpperCase();
+      if(qc && qu){
+        var key=null;
+        Object.keys(COORDS).forEach(function(k){ var pp=k.split("|"); if(norm(pp[0])===norm(qc) && pp[1]===qu) key=k; });
+        if(key){
+          var parts=key.split("|");
+          geoStateSel.value=parts[1]; fillGeoCities(); geoCitySel.value=parts[0];
+          applyManualGeo(false);
+        }
+      }
+    }catch(e){}
+  })();
   geoAlt.addEventListener("click", function(){
     showGeoManual("Escolha o seu estado e a sua cidade para ver primeiro quem atende perto de você:");
   });
