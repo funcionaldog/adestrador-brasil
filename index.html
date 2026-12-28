@@ -596,7 +596,7 @@
     <a class="brandmark" href="#topo"><img  src="imagens/img-01.webp" decoding="async" alt="" />Adestrador<em>Brasil</em></a>
     <nav class="navlinks" aria-label="Navegação principal">
       <a href="#guia">Diretório</a>
-      <a href="#brasilia">Brasília</a>
+      <a href="#brasilia" id="navCity">Brasília</a>
       <a href="#faq">Dúvidas</a>
     </nav>
   </div>
@@ -1083,6 +1083,7 @@
      profissional ativo mais próximo por distância — nunca um
      profissional de Brasília fora de Brasília. O topo nunca fica
      vazio: sem nenhum profissional ativo fora do DF, volta ao Vilmar. */
+  var featuredOrigin=null; /* cidade/UF de quem visita, p/ etiqueta do topo */
   var featuredBox=document.getElementById("featuredBox");
   var featuredDefaultHTML=featuredBox ? featuredBox.innerHTML : "";
   function liveEntries(){ return ENTRIES.filter(function(e){ return e.status==="live"; }); }
@@ -1132,6 +1133,7 @@
       ENTRIES.forEach(function(e){ if(e.uf===uf && !cap) cap=e; });
       if(cap){ origin=coordsForCity(cap.city, cap.uf); originCity=cap.city; }
     }
+    featuredOrigin = originCity ? {city:originCity, uf:originUf} : (uf ? {city:null, uf:uf} : null);
     if(!origin && !uf && !cityText) return null; /* padrão: Vilmar */
     if(uf==="DF" || originUf==="DF" || cityText==="brasilia" || originCity==="Brasília") return null;
     if(origin){
@@ -1168,7 +1170,18 @@
        o cartão da Cãoforto no diretório continua existindo. */
     var caofortoEl=document.getElementById("caoforto");
     if(caofortoEl) caofortoEl.style.display = e ? "none" : "";
-    if(!e){ featuredBox.innerHTML=featuredDefaultHTML; return; }
+    var navCity=document.getElementById("navCity");
+    if(!e){
+      if(navCity) navCity.textContent="Brasília";
+      var hc0=document.getElementById("heroCity"); if(hc0) hc0.placeholder="Sua cidade — ex.: Brasília";
+      featuredBox.innerHTML=featuredDefaultHTML; return;
+    }
+    /* Topo troca Brasília pela localidade da pessoa: menu, busca e etiqueta
+       mostram a cidade/estado dela e o perfil local sobe ao destaque. */
+    var localLabel = featuredOrigin && featuredOrigin.city ? featuredOrigin.city : e.city;
+    var localUf = featuredOrigin && featuredOrigin.uf ? featuredOrigin.uf : e.uf;
+    if(navCity) navCity.textContent=localLabel;
+    var hc=document.getElementById("heroCity"); if(hc) hc.placeholder="Sua cidade — ex.: "+localLabel;
     var photoBox=featuredBox.querySelector(".photo-box .photo");
     var photo=featuredBox.querySelector("#featPhoto");
     var logoStrip=featuredBox.querySelector("#featLogoStrip");
@@ -1184,7 +1197,9 @@
       else { photoBox.style.display="none"; }
     }
     if(logoStrip) logoStrip.style.display="none"; /* só o Vilmar tem logomarca cadastrada */
-    if(tag) tag.textContent=e.city+" · "+e.uf+" — profissional da sua região";
+    if(tag) tag.textContent = (localLabel!==e.city)
+      ? localLabel+" · "+(STATE_NAMES[localUf]||localUf)+" — profissional mais próximo em "+e.city+" · "+e.uf
+      : e.city+" · "+(STATE_NAMES[e.uf]||e.uf)+" — profissional da sua região";
     if(nameEl) nameEl.textContent=e.name;
     if(quote) quote.style.display="none"; /* só o Vilmar tem frase de apresentação */
     if(bio) bio.textContent=e.desc;
@@ -1456,7 +1471,7 @@
     manualGeoApplied=true;
     render();
     showGeoStatus("Mostrando primeiro quem está em "+city+" · "+uf+" e na região — profissionais e vagas da sua cidade e do seu estado vêm primeiro.");
-    if(scroll) document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+    if(scroll) document.getElementById("brasilia").scrollIntoView({behavior:"smooth"});
     return true;
   }
   geoStateSel.addEventListener("change", function(){
@@ -1508,8 +1523,8 @@
       geoManual.style.display="none";
       render();
       var near=nearestEntry();
-      showGeoStatus(near ? ("Você está perto de "+near.city+" · "+near.uf+" — mostrando primeiro os profissionais e as vagas da sua cidade e do seu estado. A sua localização não fica guardada.") : "Localização encontrada — mostrando primeiro quem está mais perto de você.");
-      document.getElementById("guia").scrollIntoView({behavior:"smooth"});
+      showGeoStatus(near ? ("Você está perto de "+near.city+" · "+near.uf+" — o perfil local subiu para o topo e a lista mostra primeiro quem está perto. A sua localização não fica guardada.") : "Localização encontrada — mostrando primeiro quem está mais perto de você.");
+      document.getElementById("brasilia").scrollIntoView({behavior:"smooth"});
     }, function(){
       geoBtn.disabled=false; geoBtn.innerHTML=geoBtnLabel;
       showGeoManual("Não foi possível usar a sua localização — a permissão não foi dada ou o sinal falhou. Sem problema: escolha o seu estado e a sua cidade aqui:");
